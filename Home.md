@@ -10,7 +10,7 @@ Trimming RNA with **Trimmomatic** (_15 minutes_).
 
 Quality control of untrimmed and trimmed DNA and RNA with **fastqc** (_20 minutes_).
 
-DNA assembly with **Megahit **(_6 hours_). 
+DNA assembly with **Megahit** (_6 hours_). 
 
 
 ### WEEK 2
