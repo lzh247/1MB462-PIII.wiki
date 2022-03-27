@@ -2,49 +2,29 @@ Paper III: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Nort
 ---
 
 
-### WEEK 1
+### WEEK 1<br>
+Trimming RNA with **Trimmomatic** (_15 minutes, 2 cores_).<br>
+Quality control of untrimmed and trimmed DNA and RNA with **fastqc** (_20 minutes, 1 core_).<br>
+DNA assembly with **Megahit** (_6 hours, 2 cores_).<br>
 
-Trimming RNA with **Trimmomatic** (_15 minutes_).
+### WEEK 2<br>
+DNA assembly evaluation with **Quast** (_45 minutes, 2 cores_).<br>
+Binning with **Metabat** (_30 minutes, 2 cores_).<br>
 
-Quality control of untrimmed and trimmed DNA and RNA with **fastqc** (_20 minutes_).
+### WEEK 3<br>
+Bin evaluation with **CheckM** (_2 hours, 2 cores_).<br>
+Mapping RNA to bins with **BWA** (_6 hours, 2 cores_) and **samtools**?.<br>
 
-DNA assembly with **Megahit** (_6 hours_). 
+### WEEK 4<br>
+Read coverage with **samtools**?<br>
+RNA annotation with **Prokka** (_1 hour, 2 cores_) and **EggNOGmapper** (_1 hour, 1 core_).<br>
 
+### WEEK 5<br>
+Phylogenetic placement with **PhyloPhlan** (_6 hours, 2 cores_).<br>
+Extra analyses? <br>
 
-### WEEK 2
-
-DNA assembly evaluation with **Quast** (_45 minutes_).
-
-Binning with **Metabat** (_30 minutes_).
-
-
-### WEEK 3
-
-Bin evaluation with **CheckM** (_2 hours_).
-
-Mapping RNA to bins with **BWA** (_6 hours_) and **samtools**?. 
-
-
-### WEEK 4
-
-Read coverage with **samtools**?
-
-RNA annotation with **Prokka** (_1 hour_) and **EggNOGmapper** (_1 hour_). 
-
-
-### WEEK 5
-
-Phylogenetic placement with **PhyloPhlan** (_6 hours_). 
-
-Extra analyses?
-
-
-### WEEK 6
-
-Final evaluation.
-
-Answer questions. 
-
-Prepare presentation. 
-
-Complete the report. 
+### WEEK 6<br>
+Final evaluation.<br>
+Answer questions. <br>
+Prepare presentation. <br>
+Complete the report. <br>
