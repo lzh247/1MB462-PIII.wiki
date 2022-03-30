@@ -11,7 +11,7 @@ Quality control of untrimmed and trimmed DNA and RNA with **fastqc** (_20 minute
 &ensp;&ensp;&ensp;&ensp;Output: _.html_<br>
 DNA assembly with **Megahit** (_6 hours, 2 cores_).<br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fastq_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.fastq_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.fa_<br>
 
 ### WEEK 2<br>
 DNA assembly evaluation with **metaQuast** (_45 minutes, 2 cores_).<br>
