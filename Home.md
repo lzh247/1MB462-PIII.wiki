@@ -8,6 +8,7 @@ Paper III: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Nort
 
 
 ### AIM<br>
+The aim of this course project is to learn how to analyse metagenomic and metatranscriptomic data. To accomplish this, metagenomic data from [Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”](https://journals.asm.org/doi/10.1128/mBio.01017-17) by Thrash et al (2017), will be applied to determine the different bacterioplankton lineages present in the Northern Gulf of Mexico's "Dead Zone", and their metabolic roles, analysing transcriptomic data.
 
 ### DEADLINES<br>
 _24.03_ Introduction seminar<br>
