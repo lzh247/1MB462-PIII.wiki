@@ -32,7 +32,11 @@ More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 Quality assesment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
 More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
 
-MetaBat<br>
-<br>
+**MetaBat**<br>
+For metagenome binning, which automatically identifies genome bins. <br>
+Includes parameters: -t 2 -v<br>
+-t: <br>
+-v: <br>
+More information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home)
 
 
