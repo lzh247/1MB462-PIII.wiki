@@ -1,6 +1,6 @@
 Here goes something. 
 
-**Trimming**<br>
+**Trimmomatic**<br>
 Trimming to remove adapters and low quality portions of the sequences, as a result of imperfect sequencing technologies. <br>
 Trimming with -threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. <br>
 -threads: Number of threads. <br>
@@ -22,11 +22,17 @@ More information: [MultiQC Manual](https://github.com/ewels/MultiQC) <br>
 **Megahit**<br>
 NGS assembling of trimmed DNA metagenomes. <br>
 Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
--k-min: Minimum k-mer. <br>
--k-max: <br>
--k-step: <br>
--kmin-1pass: Adjust for low sequence depth. <br>
+-k-min: Minimum k-mer size. <br>
+-k-max: Maximum k-mer size. <br>
+-k-step: Increment of k-mer size per iteration <br>
+-kmin-1pass: Adjust for low sequence depth, use 1pass mode. <br>
+More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 
+**MetaQuast**<br>
+Quality assesment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
+More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
 
+MetaBat<br>
+<br>
 
 
