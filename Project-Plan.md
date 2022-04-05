@@ -15,11 +15,11 @@ DNA assembly with **Megahit** (_6 hours, 2 cores_).<br>
 
 ### WEEK 2<br>
 DNA assembly evaluation with **metaQuast** (_45 minutes, 2 cores_).<br>
-&ensp;&ensp;&ensp;&ensp;Input: _.fastq_<br>
-&ensp;&ensp;&ensp;&ensp;Output: <br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.html_<br>
 Binning with **Metabat** (_30 minutes, 2 cores_).<br>
-&ensp;&ensp;&ensp;&ensp;Input: _.fasta_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.fasta_<br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.fa_<br>
 
 ### WEEK 3<br>
 Bin evaluation with **CheckM** (_2 hours, 2 cores_).<br>
