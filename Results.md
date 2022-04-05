@@ -1,6 +1,6 @@
 Here goes something. 
 
-Trimming<br>
+**Trimming**<br>
 Trimming to remove adapters and low quality portions of the sequences, as a result of imperfect sequencing technologies. <br>
 Trimming with -threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. <br>
 -threads: Number of threads. <br>
@@ -8,10 +8,25 @@ Trimming with -threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MI
 -LEADING: Remove low quality from the beginning, specify minimum quality required to keep a base. <br>
 -TRAILING: Remove low quality from the end, specify minimum quality required to keep a base. <br>
 -SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
--MINLEN: Removes reads that falls below the specified minimum length. 
+-MINLEN: Removes reads that falls below the specified minimum length. <br>
+More information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br>
 
-FastQC<br>
-Here I did
-<br>
+**FastQC**<br>
+Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences. <br>
+More information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) <br>
 
-MultiQC<br>
+**MultiQC**<br>
+To ease the evaluation of all FastQC outputs, MultiQC was applied to collect the .html files into one collective .html, where all the FastQC outputs were included. <br>
+More information: [MultiQC Manual](https://github.com/ewels/MultiQC) <br>
+
+**Megahit**<br>
+NGS assembling of trimmed DNA metagenomes. <br>
+Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
+-k-min: Minimum k-mer. <br>
+-k-max: <br>
+-k-step: <br>
+-kmin-1pass: Adjust for low sequence depth. <br>
+
+
+
+
