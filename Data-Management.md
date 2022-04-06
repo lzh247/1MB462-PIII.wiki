@@ -5,7 +5,7 @@ Here goes a nice overview.
 --analyses<br>
 ---1_quality_control<br>
 ---2_assembly_evaluation<br>
----3_binning_ <br>
+---3_binning_evaluation <br>
 --data<br>
 ---DNA_trimmed<br>
 ---RNA_trimmed<br>
