@@ -5,6 +5,10 @@ Here goes a nice overview.
 --analyses<br>
 ---1_quality_control<br>
 ---2_assembly_evaluation<br>
+----D1_metaquast_out<br>
+----D3_metaquast_out<br>
+----D1_megahit_output<br>
+----D3_megahit_output<br>
 ---3_binning_evaluation <br>
 --data<br>
 ---DNA_trimmed<br>
