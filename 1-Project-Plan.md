@@ -20,6 +20,7 @@ DNA assembly with **Megahit** (_6 hours, 2 cores_).<br>
 DNA assembly evaluation with **MetaQuast** (_45 minutes, 2 cores_).<br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.html_<br>
+Map DNA reads to contigs with **BWA**. <br>
 Binning with **Metabat** (_30 minutes, 2 cores_).<br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.fa_<br>
