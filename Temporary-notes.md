@@ -15,3 +15,8 @@ involved in carbohydrate metabolism, etc).
 ● Comparisons across bins (pathways, expression certain genes groups, etc).
 ● Comparative genomics of bins
 ● Ortholog gene clustering of bins
+
+
+
+-Do metaquast again with references. 
+-
