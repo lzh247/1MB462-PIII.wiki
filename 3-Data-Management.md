@@ -10,6 +10,7 @@ Here goes a nice overview.
 ----D1_megahit_output<br>
 ----D3_megahit_output<br>
 ---3_binning_evaluation <br>
+----binning_with_depth<br>
 --data<br>
 ---DNA_trimmed<br>
 ---RNA_trimmed<br>
