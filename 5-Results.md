@@ -34,6 +34,10 @@ For D1 found one species: Synechococcus with 1369 final contigs. <br>
 See metquast_report.html for more results. <br>
 More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
 
+**BWA**<br>
+S for sam input and b for bam output. <br>
+samtools view -S -b <br>
+
 **MetaBat**<br>
 For metagenome binning, which automatically identifies genome bins. <br>
 Includes parameters: -t 2 -v<br>
