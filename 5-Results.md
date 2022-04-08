@@ -30,6 +30,8 @@ More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 
 **MetaQuast**<br>
 Quality assesment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
+For D1 found one species: Synechococcus with 1369 final contigs. <br>
+See metquast_report.html for more results. <br>
 More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
 
 **MetaBat**<br>
