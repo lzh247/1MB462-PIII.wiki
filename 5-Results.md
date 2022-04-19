@@ -34,6 +34,15 @@ problems during subsequent analyses?
 **MultiQC**<br>
 To ease the evaluation of all FastQC outputs, MultiQC was applied to collect the .html files into one collective .html, where all the FastQC outputs were included. <br>
 More information: [MultiQC Manual](https://github.com/ewels/MultiQC) <br>
+FastQC mean quality score: Drop at the end of the read. In the beginning you mask away instead of remove, so that you do not remove high quality data. do not need to remove adapters as they will not align to the reference. 
+Per sequence quality score: Average by each read. You wan to see a single distribution. Do not want subset of reads with lower quality. 
+Per tile sequence quality: Position on the sequencing flow cell. You want to see a blue cell, this is good quality. In pairs as they are on opposite sides in the flowcell. 
+Per sequence GC content: Indication of contamination when broad peaks. True for bimodial. Sharp peaks: rRNA contamination from highly expressed. Bimodal may also be biological. You may also have a gene that is highly expressed that you do not want to filter away. 
+FastQC Sequence duplication levels: Duplications of reads. most have 2 copies, some have more. red line is de duplicated. for a diverse library, you want lines shifted to the right. 
+Overrepresented sequences: Match to reference. May get adapter sequences as hits. 
+adapter content: Based on kmers and library of kmers of known adapters. read two will run into read one at 5' end. 
+
+
 
 **Megahit**<br>
 NGS assembling of trimmed DNA metagenomes. <br>
