@@ -29,7 +29,7 @@ Binning with **Metabat** (_30 minutes, 2 cores_).<br>
 
 ### WEEK 3<br>
 Bin evaluation with **CheckM** (_2 hours, 2 cores_).<br>
-&ensp;&ensp;&ensp;&ensp;Input: _.fasta_<br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: <br>
 Mapping RNA to bins with **BWA** (_6 hours, 2 cores_) and **samtools**?.<br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fasta/fastq_<br>
