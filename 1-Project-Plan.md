@@ -22,7 +22,7 @@ DNA assembly evaluation with **MetaQuast** (_45 minutes, 2 cores_).<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.html_<br>
 Map trimmed DNA reads to Megahit contigs with **BWA**. <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fastq_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.bam_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.bam_ and _depth.txt_<br>
 Binning with **Metabat** (_30 minutes, 2 cores_).<br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.fa_<br>
