@@ -23,7 +23,7 @@ DNA assembly evaluation with **MetaQuast** (_45 minutes, 2 cores_). Needed 2 hou
 Map trimmed DNA reads to Megahit contigs with **BWA** (_8 hours, 2 cores_). Needed 6 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fastq_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.bam_ and _depth.txt_<br>
-Binning with **Metabat** (_30 minutes, 2 cores_). Needed 15 minutes <br>
+Binning with **Metabat** (_30 minutes, 2 cores_). Needed 20 minutes <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.fa_<br>
 
