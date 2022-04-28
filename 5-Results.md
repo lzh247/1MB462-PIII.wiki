@@ -34,7 +34,7 @@ The data quality is stored as q score, where for example a q score of 5 has the 
 - How is the quality of your data? <br>
 Overall, the quality is acceptable. The mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score. The GC quality checks are irrelevant as this study is metagenomic. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have to copies, and a few reads have more than 10 copies. this constitutes a diverse library. <br>
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?<br>
-Adapters might be a quality issue, however, as these will not align to the reference in subsequent steps, this should not be a problem. PCR primers may confuse subsequent assemblers. <br>
+Adapters might be a quality issue, however, as these will not align to the reference in subsequent steps, this should not be a problem. PCR primers may confuse subsequent assemblers. Further, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br>
 
 
 **MultiQC**<br>
@@ -60,8 +60,7 @@ Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
 More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 
 To think about:
-- What information can you get from the plots and reports given by the assembler (if
-you get any)?
+- What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
 - How many contigs do you expect? How many do you obtain?
 - What is the difference between a ‘contig’ and a ‘unitig’?
