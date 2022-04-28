@@ -19,9 +19,7 @@ Trimming removes low sequencing quality bases. Trimming may also remove adapter 
 - How is the quality of your data after trimming?<br>
 The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from greater than 20 to greater than 30. <br>
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>
-LEADING: Remove low quality from the beginning, specify minimum quality required to keep a base.<br>
-TRAILING: Remove low quality from the end, specify minimum quality required to keep a base.<br>
-SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required.<br>
+See above, under _Trimmomatic_.
 
 
 **FastQC**<br>
@@ -29,12 +27,14 @@ Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA
 More information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) <br>
 
 To think about:
-- What is the structure of a FASTQ file?
-- How is the quality of the data stored in the FASTQ files? How are paired reads
-identified?
-- How is the quality of your data?
-- What can generate the issues you observe in your data? Can these cause any
-problems during subsequent analyses?
+- What is the structure of a FASTQ file?<br>
+the fastq file includes a label beginning with @, the sequence, followed by the q score (based on ASCII characters). <br>
+- How is the quality of the data stored in the FASTQ files? How are paired reads identified? <br>
+The data quality is stored as q score, where for example a q score of 5 has the ASCII code 38, which translates to the symbol &. Paired reads are identified by R1 and R2 fastq files. <br>
+- How is the quality of your data? <br>
+Overall, the quality is acceptable. The mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score. The GC quality checks are irrelevant as this study is metagenomic. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have to copies, and a few reads have more than 10 copies. this constitutes a diverse library. <br>
+- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?<br>
+Adapters might be a quality issue, however, as these will not align to the reference in subsequent steps, this should not be a problem. PCR primers may confuse subsequent assemblers. <br>
 
 
 **MultiQC**<br>
