@@ -12,10 +12,16 @@ Trimming with -threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MI
 More information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br>
 
 To think about:
-- How many reads have been discarded after trimming?
-- How can this affect your future analyses and results?
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+- How many reads have been discarded after trimming?<br>
+For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2 % was removed. <br>
+- How can this affect your future analyses and results?<br>
+Trimming removes low sequencing quality bases. Trimming may also remove adapter sequences, however, this is not critical as these regions will not align to the reference further down the pipeline. <br>
+- How is the quality of your data after trimming?<br>
+The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from greater than 20 to greater than 30. <br>
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>
+LEADING: Remove low quality from the beginning, specify minimum quality required to keep a base.<br>
+TRAILING: Remove low quality from the end, specify minimum quality required to keep a base.<br>
+SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required.<br>
 
 
 **FastQC**<br>
