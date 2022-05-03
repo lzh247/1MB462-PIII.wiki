@@ -43,7 +43,7 @@ RNA annotation with **Prokka** (_10 hours, 2 cores_) and **EggNOGmapper** (_100 
 ### WEEK 5<br>
 Phylogenetic placement with **PhyloPhlan** (_50 hours, 2 cores_). Needed 2 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.nwk and _.txt<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.nwk_ and _.txt_<br>
 Extra analyses? <br>
 
 ### WEEK 6<br>
