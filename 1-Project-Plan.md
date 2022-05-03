@@ -30,19 +30,20 @@ Binning with **Metabat** (_30 minutes, 2 cores_). Needed 20 minutes <br>
 ### WEEK 3<br>
 Bin evaluation with **CheckM** (_2 hours, 2 cores_). Needed 15 minutes <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
-&ensp;&ensp;&ensp;&ensp;Output: <br>
-Mapping RNA to bins with **BWA** (_6 hours, 2 cores_) and **samtools**?.<br>
-&ensp;&ensp;&ensp;&ensp;Input: _.fasta/fastq_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.sam_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.faa_ and _.gff_ <br>
+Mapping RNA to bins (and read coverage?) with **BWA, samtools** and **MetaBat** (_6 hours, 2 cores_). Needed 5 hours <br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fasta_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.bam_<br>
 
 ### WEEK 4<br>
-Read coverage with **samtools**?<br>
-RNA annotation with **Prokka** (_1 hour, 2 cores_) and **EggNOGmapper** (_1 hour, 1 core_).<br>
-&ensp;&ensp;&ensp;&ensp;Input: _.fasta_<br>
-&ensp;&ensp;&ensp;&ensp;Output: _.gff_<br>
+RNA annotation with **Prokka** (_10 hours, 2 cores_) and **EggNOGmapper** (_100 hours, 2 cores_). Needed 2 and 48 hours respectively <br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.fasta_ and _.gff_<br>
 
 ### WEEK 5<br>
-Phylogenetic placement with **PhyloPhlan** (_6 hours, 2 cores_).<br>
+Phylogenetic placement with **PhyloPhlan** (_50 hours, 2 cores_). Needed 2 hours <br>
+&ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
+&ensp;&ensp;&ensp;&ensp;Output: _.nwk and _.txt<br>
 Extra analyses? <br>
 
 ### WEEK 6<br>
