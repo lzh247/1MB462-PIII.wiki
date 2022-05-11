@@ -126,3 +126,12 @@ contamination of your genomes?
 “heterogeneity”?
 - How precise are the taxonomic ID’s you initially got?
 - Is it useful to have a rough ID of your assembled genome? Why?
+
+
+**Phylophlan**<br>
+1, 9, 12: Streptomyces griseoaurantiacus, bacterium from marine sediment
+2: bifidobacterium lactis, bacterium in digestive tract
+3, 5, 8, 10: cenarchaeum symbiosum, archea psychrophil of marine swamps
+6: nitrosopumilus maritimus, archea seawater
+4, 7: Aciduliprofundum boonei, archea from acidic hypothermal vents 
+11: methylocella palustris, bacterium oxidising methane
