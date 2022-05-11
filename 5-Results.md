@@ -127,6 +127,9 @@ contamination of your genomes?
 - How precise are the taxonomic ID’s you initially got?
 - Is it useful to have a rough ID of your assembled genome? Why?
 
+**Prokka**<br>
+**Eggnoggmapper**<br>
+
 
 **Phylophlan**<br>
 1, 9, 12: Streptomyces griseoaurantiacus, bacterium from marine sediment
@@ -135,3 +138,6 @@ contamination of your genomes?
 6: nitrosopumilus maritimus, archea seawater
 4, 7: Aciduliprofundum boonei, archea from acidic hypothermal vents 
 11: methylocella palustris, bacterium oxidising methane
+
+**htseq**<br>
+
