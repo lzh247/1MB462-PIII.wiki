@@ -104,6 +104,26 @@ map back to the reference genomes.
 **BWA**<br>
 S for sam input and b for bam output. <br>
 samtools view -S -b <br>
+To think about:
+- What percentage of your reads map back to your contigs? Why do you think that
+is?
+- What potential issues can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?
+- What percentage of reads map to genes?
+- How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?
+- What do you interpret from your read coverage differences across the genome?
+- Do you see big differences between replicates?
+
+To think about (samtools):
+- What is the structure of a SAM file, and how does it relate to a BAM file?
+- What is the structure of vcf and bcf files?
+- How many SNPs and INDELs do you get?
+- How is the quality of those variants?
+- What is the difference between the variant quality, the mapping quality and the
+fastq quality?
+- How are these variantes distributed along the genome?
 
 **MetaBat**<br>
 For metagenome binning, which automatically identifies genome bins. <br>
@@ -136,9 +156,24 @@ contamination of your genomes?
 
 **Prokka**<br>
 **Eggnoggmapper**<br>
+To think about:
+- What types of features are detected by the software? Which ones are more reliable
+a priori?
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
 
 
 **Phylophlan**<br>
+To think about:
+- How precise are the taxonomic ID’s you got?
+- How could you improve them?
+- What are the implications of erroneous IDs to the analyses?
 1, 9, 12: Streptomyces griseoaurantiacus, bacterium from marine sediment
 2: bifidobacterium lactis, bacterium in digestive tract
 3, 5, 8, 10: cenarchaeum symbiosum, archea psychrophil of marine swamps
@@ -147,4 +182,11 @@ contamination of your genomes?
 11: methylocella palustris, bacterium oxidising methane
 
 **htseq**<br>
+To think about:
+- What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?
+- In the metagenomics project, the data doesn’t offer enough statistical power for a
+differential expression analysis. Why not? What can you still tell from the data only
+from the read counts?
+
 
