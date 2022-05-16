@@ -34,7 +34,7 @@ The data quality is stored as a q-score, where for example a q-score of 5 has th
 3. _How is the quality of your data?_ <br>
 Overall, the quality is acceptable. The Mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score in the FastQC report. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have two copies, and a few reads have more than 10 copies. This constitutes a diverse library. Note that GC quality checks are irrelevant as this study is metagenomic, and the GC content cannot be averaged over all species to give an insightful output. <br>
 4. _What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?_<br>
-Adapters might be a quality issue, however, as these will not align to the reference in subsequent steps, this should not be a problem. PCR primers may confuse subsequent assemblers. Further, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br>
+Adapters (which is a necessity of Illumina) might be a quality issue if they are still present after trimming, however, as these will not align to the reference in subsequent steps, this should not be a problem. Further, PCR primers may confuse subsequent assemblers. Moreover, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br>
 
 
 **MultiQC**<br>
