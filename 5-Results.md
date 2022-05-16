@@ -15,6 +15,7 @@ The parameters are retrieved from the Trimmomatic Manual for Paired End reads. F
 To think about:<br>
 1. _How many reads have been discarded after trimming?<br>_
 For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2 % was removed. <br>
+For D3 there were originally ((481 113 + 731 927) / 2 = 606 520.0). After trimming, there were ((352 238 + 410 939) / 2) = 381 588.5). This means that 37.1 % was removed. <br>
 2. _How can this affect your future analyses and results?<br>_
 Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
 3. _How is the quality of your data after trimming?<br>_
