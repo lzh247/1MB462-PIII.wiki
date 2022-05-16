@@ -17,9 +17,9 @@ To think about:<br>
 For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2 % was removed. <br>
 For D3 there were originally ((481 113 + 731 927) / 2 = 606 520.0). After trimming, there were ((352 238 + 410 939) / 2) = 381 588.5). This means that 37.1 % was removed. <br>
 2. _How can this affect your future analyses and results?<br>_
-Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
+Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline. However, if performing de novo assembly, it is crucial to remove the adapter sequences. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
 3. _How is the quality of your data after trimming?<br>_
-The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
+The evaluation with FastQC shows that Mean quality scores of the sequences have increased, with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
 4. _What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>_
 Please see above.<br><br>
 
@@ -41,7 +41,7 @@ Adapters (which is a necessity of Illumina) might be a quality issue if they are
 
 
 ### Assemble DNA to contigs with Megahit<br>
-NGS assembling of trimmed DNA metagenomes. <br>
+NGS assembling of trimmed DNA metagenomes. Large and complex data. <br>
 Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
 -k-min: Minimum k-mer size. <br>
 -k-max: Maximum k-mer size. <br>
@@ -50,20 +50,21 @@ Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
 More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 
 To think about:
-1. _What information can you get from the plots and reports given by the assembler (if you get any)?_
+1. _What information can you get from the plots and reports given by the assembler (if you get any)?_<br>
+No plots or reports, result is fasta with final contigs. <br>
 2. _What intermediate steps generate informative output about the assembly?_
+Files with intermediate contigs are produced during the assembly using different k-mer lengths as part of the procedure. <br>
 3. _How many contigs do you expect? How many do you obtain?_
-From the paper I expected x contigs. By applying <br>
-grep -o '>' final.contigs.fa | wc -l <br>
-I found 161 952. 
+From the paper I expected x contigs. The article does not say. We obtain 89 614 for D1 and 88 130 for D3. <br>
 4._ What is the difference between a ‘contig’ and a ‘unitig’?<br>_
-Contig: Set of reads, consists of unitigs. <br>
-Unitig: High confidence contig. <br>
+Contig: Set of reads that overlap to a continuous region, consists of unitigs. <br>
+Unitig: High confidence contig. Special contig. Fully consistent with all data (reads, overlaps and contraints). <br>
 5. _What is the difference between a ‘contig’ and a ‘scaffold’?_
 Contigs compose scaffolds. 
 6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_
-A k-mer is a nucleotide sequence of a certain length. For a smaller k-mer the resolution will theoretically be higher. A bigger k-mer can be used to align sequences. 
+A k-mer is a nucleotide sequence of a certain length. For a smaller k-mer the resolution will theoretically be higher. A bigger k-mer can be used to align sequences. Lower k-mers are more likely to overlap, good for de brujin graphs. High are less likely to overlap, however the construction of the genome will be easier. Large k-mer more data and space. 
 7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
+
 8. _How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
 
 
