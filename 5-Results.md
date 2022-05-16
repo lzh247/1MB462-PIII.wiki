@@ -64,9 +64,9 @@ Contigs compose scaffolds.
 6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_
 A k-mer is a nucleotide sequence of a certain length. For a smaller k-mer the resolution will theoretically be higher. A bigger k-mer can be used to align sequences. Lower k-mers are more likely to overlap, good for de brujin graphs. High are less likely to overlap, however the construction of the genome will be easier. Large k-mer more data and space. 
 7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
-
+For assembly with de brujin as it is sensitive to error. Reduces computational time. Megahit does not apply read-correction. 
 8. _How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
-
+Differences due to different algorithms. Cannot see other letters. 
 
 
 Evaluate the assembly with MetaQuast<br>
@@ -74,14 +74,17 @@ Quality assesment tool to evaluate metagenome assemblies. Produces Icarus for in
 For D1 found one species: Synechococcus with 1369 final contigs. <br>
 See metquast_report.html for more results. <br>
 More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
+HTML result. <br>
 
 To think about:
 1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_
+N50 statistics defines assembly quality in terms of contiguity: overlapping sequences. sequence length of the shortest contig at 50% of total genome length. Cannot help in metagenome, as assembles are expected to be fragmented. No evaluation of metagenmic data. General N50 is more useful. 
 2. _How does your assembly compare with the reference assembly? What can have caused the differences?_
+No reference assembly was used. 
 3. _Why do you think your assembly is better/worse than the public one?_
-4. _When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes._
-5. _Is this expected?_
-6. _Does that mean your assembly is bad? Why?_
+See above. There is no public assembly. 
+4. _When running MetaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_
+Creates own reference list of bacteria and archea, eukaryotes will therefore not be mapped back to the genomes in the reference list. Novel pieces will not map back to the genome. Shotgun metagenomic approach: Do not know the species. Depends on the project: Do yo want to find prokaryptes then yes. 
 
 
 ### Map reads to contigs with BWA and samtools, and find depth<br>
@@ -113,8 +116,13 @@ More information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wik
 
 To think about:
 1. _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_
-2. _Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins._
-3. _Do the numbers add up? Is this expected? What does it mean?_
+Tool in sequence of ways: 1 Calculate interspecies difference (tetranucleotide frequency, frequency of occurrence of each nucleotide in the genome, micros have distinct and therefore they differ
+contig coverage: 
+2. _Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?_
+
+assembly: metaquast. see above. 
+bins: checkm. see table. 
+Fewer in bins than in assembly. short contigs will be ignored in the bins. 
 
 
 ### Evauate the binning with CheckM<br>
@@ -125,9 +133,20 @@ Parameters.<br>
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
 _contamination of your genomes?_
+completness: tool prodigal to identify genes, creates a phylogenetic tree. 
+locate genes: HMMER compares with prodigal, gives completeness of the bins. fraction of bins expected. 
+contamination: Based on number of single copy genes, should only be present once. Chance of finding contamination high for metagenomic data. 
+
 2. _What is the difference between the estimates of “contamination” and “heterogeneity”?_
+contamination: 
+hetero: checkm, based on contamination. Checks for multiple copies. if it does not have multiple copies it is classified as heterogeneity. 
+
 3. _How precise are the taxonomic ID’s you initially got?_
+Marker lineage high classes bacteria, archea, eukarya-archea, 
+not precise: kingdom to class. Few in family and phylum. Only to domain and class and order. 
+
 4. _Is it useful to have a rough ID of your assembled genome? Why?_
+idea of kind of organism for further process of data. Can segregate the data or handle it differently. if different classification. 
 
 
 Phylogenetic reconstruction with PhyloPhlan<br>
