@@ -4,14 +4,12 @@ This page includes the results of the analyses, and the interpretation of the re
 ### Trimming of RNA with _Trimmomatic_<br>
 Trimming raw RNA sequence reads to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
 The applied parameters and their meaning: _threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36_. <br>
-
 * threads: Number of threads. <br>
 * phred33: Base quality encoding. <br>
 * LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped. <br>
 * TRAILING: Remove low quality from the end of the sequence by specifying the minimum quality required to keep a base. <br>
 * SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
 * MINLEN: Removes reads that falls below the specified minimum length. <br> 
-
 The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br><br>
 
 To think about:<br>
@@ -22,21 +20,20 @@ Trimming removes low sequencing quality bases, as detected with the ASCII scores
 3. _How is the quality of your data after trimming?<br>_
 The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
 4. _What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>_
-Please see above.<br>
+Please see above.<br><br>
 
 
-**FastQC**<br>
-Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences. <br>
-More information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) <br>
+### Quality control with FastQC and MultiQC<br>
+Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br>
 
-To think about:
-- What is the structure of a FASTQ file?<br>
-the fastq file includes a label beginning with @, the sequence, followed by the q score (based on ASCII characters). <br>
-- How is the quality of the data stored in the FASTQ files? How are paired reads identified? <br>
-The data quality is stored as q score, where for example a q score of 5 has the ASCII code 38, which translates to the symbol &. Paired reads are identified by R1 and R2 fastq files. <br>
-- How is the quality of your data? <br>
-Overall, the quality is acceptable. The mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score. The GC quality checks are irrelevant as this study is metagenomic. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have to copies, and a few reads have more than 10 copies. this constitutes a diverse library. <br>
-- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?<br>
+To think about: <br>
+1. _What is the structure of a FASTQ file?<br>_
+The _fastq _file includes a label beginning with @ in the first line, the sequence in the second (and subsequent) line(s), followed by the q-score which is based on ASCII characters. <br>
+2. _How is the quality of the data stored in the FASTQ files? How are paired reads identified?_ <br>
+The data quality is stored as a q-score, where for example a q-score of 5 has the ASCII code 38, which translates to the symbol &. Each ASCII character represents a different phred score. Paired reads are identified by R1 and R2 fastq files.<br>
+3. _How is the quality of your data?_ <br>
+Overall, the quality is acceptable. The Mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score in the FastQC report. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have two copies, and a few reads have more than 10 copies. This constitutes a diverse library. Note that GC quality checks are irrelevant as this study is metagenomic, and the GC content cannot be averaged over all species to give an insightful output. <br>
+4. _What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?_<br>
 Adapters might be a quality issue, however, as these will not align to the reference in subsequent steps, this should not be a problem. PCR primers may confuse subsequent assemblers. Further, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br>
 
 
