@@ -3,15 +3,16 @@ This page includes the results of the analyses, and the interpretation of the re
 
 ### Trimming of RNA with _Trimmomatic_<br>
 Trimming raw RNA sequence reads to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
-The applied parameters and their meaning: <br>
-* threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. <br><br>
-The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br><br>
+The applied parameters and their meaning: _threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36_. <br>
+
 * threads: Number of threads. <br>
 * phred33: Base quality encoding. <br>
 * LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped. <br>
 * TRAILING: Remove low quality from the end of the sequence by specifying the minimum quality required to keep a base. <br>
 * SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
-* MINLEN: Removes reads that falls below the specified minimum length. <br> <br>
+* MINLEN: Removes reads that falls below the specified minimum length. <br> 
+
+The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br><br>
 
 To think about:<br>
 1. _How many reads have been discarded after trimming?<br>_
