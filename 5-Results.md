@@ -34,23 +34,10 @@ The data quality is stored as a q-score, where for example a q-score of 5 has th
 3. _How is the quality of your data?_ <br>
 Overall, the quality is acceptable. The Mean quality scores lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score in the FastQC report. From Sequence duplication level it is shown that all sequences have primarily one copy of each read, some reads have two copies, and a few reads have more than 10 copies. This constitutes a diverse library. Note that GC quality checks are irrelevant as this study is metagenomic, and the GC content cannot be averaged over all species to give an insightful output. <br>
 4. _What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?_<br>
-Adapters (which is a necessity of Illumina) might be a quality issue if they are still present after trimming, however, as these will not align to the reference in subsequent steps, this should not be a problem. Further, PCR primers may confuse subsequent assemblers. Moreover, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br>
+Adapters (which is a necessity of Illumina) might be a quality issue if they are still present after trimming, however, as these will not align to the reference in subsequent steps, this should not be a problem. Further, PCR primers may confuse subsequent assemblers. Moreover, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br><br>
 
 
-**MultiQC**<br>
-To ease the evaluation of all FastQC outputs, MultiQC was applied to collect the .html files into one collective .html, where all the FastQC outputs were included. <br>
-More information: [MultiQC Manual](https://github.com/ewels/MultiQC) <br>
-FastQC mean quality score: Drop at the end of the read. In the beginning you mask away instead of remove, so that you do not remove high quality data. do not need to remove adapters as they will not align to the reference. 
-Per sequence quality score: Average by each read. You wan to see a single distribution. Do not want subset of reads with lower quality. 
-Per tile sequence quality: Position on the sequencing flow cell. You want to see a blue cell, this is good quality. In pairs as they are on opposite sides in the flowcell. 
-Per sequence GC content: Indication of contamination when broad peaks. True for bimodial. Sharp peaks: rRNA contamination from highly expressed. Bimodal may also be biological. You may also have a gene that is highly expressed that you do not want to filter away. 
-FastQC Sequence duplication levels: Duplications of reads. most have 2 copies, some have more. red line is de duplicated. for a diverse library, you want lines shifted to the right. 
-Overrepresented sequences: Match to reference. May get adapter sequences as hits. 
-adapter content: Based on kmers and library of kmers of known adapters. read two will run into read one at 5' end. 
-
-
-
-**Megahit**<br>
+### Assemble DNA to contigs with Megahit<br>
 NGS assembling of trimmed DNA metagenomes. <br>
 Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
 -k-min: Minimum k-mer size. <br>
@@ -60,25 +47,21 @@ Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
 More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
 
 To think about:
-- What information can you get from the plots and reports given by the assembler (if you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
+1. _What information can you get from the plots and reports given by the assembler (if you get any)?_
+2. _What intermediate steps generate informative output about the assembly?_
+3. _How many contigs do you expect? How many do you obtain?_
 From the paper I expected x contigs. By applying <br>
 grep -o '>' final.contigs.fa | wc -l <br>
 I found 161 952. 
-- What is the difference between a ‘contig’ and a ‘unitig’?<br>
+4._ What is the difference between a ‘contig’ and a ‘unitig’?<br>_
 Contig: Set of reads, consists of unitigs. <br>
 Unitig: High confidence contig. <br>
-- What is the difference between a ‘contig’ and a ‘scaffold’?
+5. _What is the difference between a ‘contig’ and a ‘scaffold’?_
 Contigs compose scaffolds. 
-- What are the k-mers? What k-mer(s) should you use? What are the problems and
-benefits of choosing a small kmer? And a big k-mer?
+6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_
 A k-mer is a nucleotide sequence of a certain length. For a smaller k-mer the resolution will theoretically be higher. A bigger k-mer can be used to align sequences. 
-- Some assemblers can include a read-correction step before doing the assembly.
-What is this step doing?
-- How different do different assemblers perform for the same data?
-Can you see any other letter apart from AGTC in your assembly? If so, what are
-those?
+7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
+8. _How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
 
 
 
