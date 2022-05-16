@@ -1,25 +1,27 @@
-Here goes something. 
+This page includes the results of the analyses, and the interpretation of the results, together with answers to the questions in the manual. <br><br>
 
-**Trimmomatic**<br>
-Trimming to remove adapters and low quality portions of the sequences, as a result of imperfect sequencing technologies. <br>
-Trimming with -threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. The parameters are retrieved from the Trimmomatic Manual for Paired End reads. <br>
--threads: Number of threads. <br>
--phred33: Base quality encoding. <br>
--LEADING: Remove low quality from the beginning, specify minimum quality required to keep a base. <br>
--TRAILING: Remove low quality from the end, specify minimum quality required to keep a base. <br>
--SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
--MINLEN: Removes reads that falls below the specified minimum length. <br>
-More information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br>
 
-To think about:
-- How many reads have been discarded after trimming?<br>
+### Trimming of RNA with _Trimmomatic_<br>
+Trimming raw RNA sequence reads to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
+The applied parameters and their meaning: <br>
+* threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. <br><br>
+The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br><br>
+* threads: Number of threads. <br>
+* phred33: Base quality encoding. <br>
+* LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped. <br>
+* TRAILING: Remove low quality from the end of the sequence by specifying the minimum quality required to keep a base. <br>
+* SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
+* MINLEN: Removes reads that falls below the specified minimum length. <br> <br>
+
+To think about:<br>
+1. _How many reads have been discarded after trimming?<br>_
 For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2 % was removed. <br>
-- How can this affect your future analyses and results?<br>
-Trimming removes low sequencing quality bases. Trimming may also remove adapter sequences, however, this is not critical as these regions will not align to the reference further down the pipeline. <br>
-- How is the quality of your data after trimming?<br>
-The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from greater than 20 to greater than 30. <br>
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>
-See above, under _Trimmomatic_.
+2. _How can this affect your future analyses and results?<br>_
+Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
+3. _How is the quality of your data after trimming?<br>_
+The evaluation with FastQC shows that the mean quality scores of the sequences have increased, with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
+4. _What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>_
+Please see above.<br>
 
 
 **FastQC**<br>
