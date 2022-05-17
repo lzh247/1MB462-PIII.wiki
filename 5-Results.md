@@ -115,11 +115,8 @@ The tetranucleotide frequency is a frequency based on tetranucleotides, which ar
 As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored in binning. <br>
 
 
-
-### Evauate the binning with CheckM<br>
-Does this.<br>
-Parameters.<br>
-
+### Evaluate the binning with CheckM<br>
+Evaluates the MetaBat binning output. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
 
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
@@ -140,13 +137,15 @@ not precise: kingdom to class. Few in family and phylum. Only to domain and clas
 idea of kind of organism for further process of data. Can segregate the data or handle it differently. if different classification. 
 
 
-Phylogenetic reconstruction with PhyloPhlan<br>
+### Phylogenetic reconstruction with PhyloPhlan<br>
 To think about:
 1. _How precise are the taxonomic ID’s you got?_
-2. _How could you improve them?_
-3. _What are the implications of erroneous IDs to the analyses?_
+2. _How could you improve them?_<br>
+To improve the IDs different softwares with different databases would be required. From this, a consensus could be created with the data from the different databases. 
+3. _What are the implications of erroneous IDs to the analyses?_<br>
+Wrong references may compromise further studies as there may be sequences in the data that are not in the references, and they will therefore not be detected. Further, if an analysis requires taxonomic information of a sequence, and this information is faulty, the issues will propagate down the pipeline. <br>
 
-
+(in progress) <br>
 1, 9, 12: Streptomyces griseoaurantiacus, bacterium from marine sediment
 2: bifidobacterium lactis, bacterium in digestive tract
 3, 5, 8, 10: cenarchaeum symbiosum, archea psychrophil of marine swamps
