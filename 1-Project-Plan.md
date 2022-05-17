@@ -49,8 +49,7 @@ RNA read coverage with **samtools** (_10 hours, 4 cores_). Needed 30 minutes <br
 &ensp;&ensp;&ensp;&ensp;Output: <br>
 Differential expression with **htseq** (_10 hours, 2 cores_). Needed 5 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.gff_ and _.bam_<br>
-&ensp;&ensp;&ensp;&ensp;Output: <br>
-Extra analyses? <br>
+&ensp;&ensp;&ensp;&ensp;Output: _.counts_<br>
 Microbial profiling with **MetaPhlAn** (_24 hours, 2 cores_). Needed <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fastq.gz_ <br>
 &ensp;&ensp;&ensp;&ensp;Output: _.txt_<br>
