@@ -70,22 +70,22 @@ There will be differences due to different algorithms. It is encouraged to choos
 Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. <br>
 
 
-Evaluate the assembly with MetaQuast<br>
-Quality assessment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
+### Evaluate the assembly with MetaQuast<br>
+This is a quality assessment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
 For D1 found one species: Synechococcus with 1369 final contigs. <br>
 See metquast_report.html for more results. <br>
-More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
-HTML result. <br>
+For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
+
 
 To think about:
-1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_
-N50 statistics defines assembly quality in terms of contiguity: overlapping sequences. sequence length of the shortest contig at 50% of total genome length. Cannot help in metagenome, as assembles are expected to be fragmented. No evaluation of metagenmic data. General N50 is more useful. 
-2. _How does your assembly compare with the reference assembly? What can have caused the differences?_
-No reference assembly was used. 
-3. _Why do you think your assembly is better/worse than the public one?_
-See above. There is no public assembly. 
-4. _When running MetaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_
-Creates own reference list of bacteria and archea, eukaryotes will therefore not be mapped back to the genomes in the reference list. Novel pieces will not map back to the genome. Shotgun metagenomic approach: Do not know the species. Depends on the project: Do yo want to find prokaryptes then yes. 
+1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_<br>
+N50 statistics defines assembly quality in terms of contiguity: meaning overlapping sequences. The value is the sequence length of the shortest contig at 50% of total genome length. This will show how fragmented the assembly is. However, this value is not informative in metagenomic studies, as assemblers are expected to be fragmented. N90 is the length of the shortest contig at 90% of the total genome length. Even though these measures are not applicable to metagenomic studied, N50 is in general the most useful in other genomic studies. 
+2. _How does your assembly compare with the reference assembly? What can have caused the differences?_<br>
+No reference assembly was used in this metagenomic study. 
+3. _Why do you think your assembly is better/worse than the public one?_<br>
+Again, this question is not relevant for these analyses. 
+4. _When running MetaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_<br>
+The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryotes will therefore not be mapped back to the genomes in the reference list. Further, novel pieces will not map back to any genomes as they do not have a reference sequence. This is particularly true for this study as the aim was to sequence uncultivated bacterial lineages of the dead zone. If the aim of a study is to detect prokaryotes with references, then one would expect a good assembly, and a bad one would be problematic. However, this is not the case with these analyses. <br> 
 
 
 ### Map reads to contigs with BWA and samtools, and find depth<br>
