@@ -41,32 +41,33 @@ Adapters (which is a necessity of Illumina) might be a quality issue if they are
 
 
 ### Assemble DNA to contigs with Megahit<br>
-NGS assembling of trimmed DNA metagenomes. Large and complex data. <br>
-Applied parameters: --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1. <br>
--k-min: Minimum k-mer size. <br>
--k-max: Maximum k-mer size. <br>
--k-step: Increment of k-mer size per iteration <br>
--kmin-1pass: Adjust for low sequence depth, use 1pass mode. <br>
-More information: [Megahit Manual](https://github.com/voutcn/megahit)<br>
+NGS assembling of trimmed DNA metagenomes. Applicable for large and complex data, as true for metagenomic analyses. For more information: [Megahit Manual](https://github.com/voutcn/megahit) <br>
+The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1._ <br>
+* k-min: Minimum k-mer size accepted. <br>
+* k-max: Maximum k-mer size accepted. <br>
+* k-step: Increment of k-mer size per iteration. <br>
+* kmin-1pass: To adjust for low sequence depth. <br>
+
 
 To think about:
 1. _What information can you get from the plots and reports given by the assembler (if you get any)?_<br>
-No plots or reports, result is fasta with final contigs. <br>
+For this analysis no plots nor reports were obtained. The results were given as fasta-files including final contigs. <br>
 2. _What intermediate steps generate informative output about the assembly?_
-Files with intermediate contigs are produced during the assembly using different k-mer lengths as part of the procedure. <br>
+Files with intermediate contigs are produced during the assembly. These are using different k-mer lengths as part of the procedure, before the results are collected to the final output. <br>
 3. _How many contigs do you expect? How many do you obtain?_
-From the paper I expected x contigs. The article does not say. We obtain 89 614 for D1 and 88 130 for D3. <br>
+The article of which these analyses are based does not include the number of contigs, therefore it is difficult to argue for an expectation. However, from this Megahit run it is obtained 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133). <br>
 4._ What is the difference between a ‘contig’ and a ‘unitig’?<br>_
-Contig: Set of reads that overlap to a continuous region, consists of unitigs. <br>
-Unitig: High confidence contig. Special contig. Fully consistent with all data (reads, overlaps and contraints). <br>
+A contig is a set of sequencing reads that overlap to a continuous region. A unitig is a special high confidence contig. For a contig to be classified as a unitig it has to be fully consistent with all present data (including reads, overlaps and constraints). <br>
 5. _What is the difference between a ‘contig’ and a ‘scaffold’?_
-Contigs compose scaffolds. 
+Contigs compose scaffolds. A scaffold is a collection of continuous contigs. 
 6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_
-A k-mer is a nucleotide sequence of a certain length. For a smaller k-mer the resolution will theoretically be higher. A bigger k-mer can be used to align sequences. Lower k-mers are more likely to overlap, good for de brujin graphs. High are less likely to overlap, however the construction of the genome will be easier. Large k-mer more data and space. 
+A k-mer is a nucleotide sequence of a certain length, and the term is applied to evaluate the quality of sequence reads. For a smaller k-mer the resolution will theoretically be higher, as lower k-mers are more likely to overlap. This was originally good for the creation of de bruijn graphs (today outdated). A bigger k-mer can be used to align more complete sequences, as high are less likely to overlap, however the construction of the genome will be easier when the puzzle bricks are more specific (longer). It is worth to keep in mind however, that large k-mers utilise more data and space. 
 7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
-For assembly with de brujin as it is sensitive to error. Reduces computational time. Megahit does not apply read-correction. 
-8. _How different do different assemblers perform for the same data? Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
-Differences due to different algorithms. Cannot see other letters. 
+This step is relevant for assembly with de bruijn as it is sensitive to error. This step will reduce computational time. However, Megahit is a next generation assembler which does not apply read-correction. 
+8. _How different do different assemblers perform for the same data?_
+There will be differences due to different algorithms.
+9. _Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
+Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. 
 
 
 Evaluate the assembly with MetaQuast<br>
