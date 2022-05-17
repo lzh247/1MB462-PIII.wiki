@@ -15,6 +15,6 @@ _24.03_ Introduction seminar<br>
 _29.03_ Project plan<br>
 _08.04_ Check-in meeting with TA<br>
 _13.05_ Check-in meeting with TA<br>
-_18.05_ Submit project on Github<br>
-_18.05_ Submit slides for oral presentation<br>
+_18.05_ Submit project on Github _- extended with one day_<br>
+_18.05_ Submit slides for oral presentation _- extended with one day_<br>
 _24.05_ Oral presentation<br>
