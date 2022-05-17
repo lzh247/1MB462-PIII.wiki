@@ -52,26 +52,26 @@ The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --
 To think about:
 1. _What information can you get from the plots and reports given by the assembler (if you get any)?_<br>
 For this analysis no plots nor reports were obtained. The results were given as fasta-files including final contigs. <br>
-2. _What intermediate steps generate informative output about the assembly?_
+2. _What intermediate steps generate informative output about the assembly?_<br>
 Files with intermediate contigs are produced during the assembly. These are using different k-mer lengths as part of the procedure, before the results are collected to the final output. <br>
-3. _How many contigs do you expect? How many do you obtain?_
+3. _How many contigs do you expect? How many do you obtain?_<br>
 The article of which these analyses are based does not include the number of contigs, therefore it is difficult to argue for an expectation. However, from this Megahit run it is obtained 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133). <br>
 4._ What is the difference between a ‘contig’ and a ‘unitig’?<br>_
-A contig is a set of sequencing reads that overlap to a continuous region. A unitig is a special high confidence contig. For a contig to be classified as a unitig it has to be fully consistent with all present data (including reads, overlaps and constraints). <br>
-5. _What is the difference between a ‘contig’ and a ‘scaffold’?_
-Contigs compose scaffolds. A scaffold is a collection of continuous contigs. 
-6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_
-A k-mer is a nucleotide sequence of a certain length, and the term is applied to evaluate the quality of sequence reads. For a smaller k-mer the resolution will theoretically be higher, as lower k-mers are more likely to overlap. This was originally good for the creation of de bruijn graphs (today outdated). A bigger k-mer can be used to align more complete sequences, as high are less likely to overlap, however the construction of the genome will be easier when the puzzle bricks are more specific (longer). It is worth to keep in mind however, that large k-mers utilise more data and space. 
-7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
-This step is relevant for assembly with de bruijn as it is sensitive to error. This step will reduce computational time. However, Megahit is a next generation assembler which does not apply read-correction. 
-8. _How different do different assemblers perform for the same data?_
-There will be differences due to different algorithms.
-9. _Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
-Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. 
+A contig is a set of sequencing reads that overlap to a continuous region. A unitig is a special high confidence contig. For a contig to be classified as a unitig it has to be fully consistent with all present data (including reads, overlaps and constraints), and there will be no alternative compositions.  <br>
+5. _What is the difference between a ‘contig’ and a ‘scaffold’?_<br>
+Contigs compose scaffolds. A scaffold is a collection of continuous contigs, however gaps may be included. <br>
+6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_<br>
+A k-mer is a nucleotide sequence of a certain length, and the term is applied to evaluate the quality of sequence reads. For a smaller k-mer the resolution will theoretically be higher, as lower k-mers are more likely to overlap. This was originally good for the creation of de bruijn graphs (today outdated). A bigger k-mer can be used to align more complete sequences, as high are less likely to overlap, however the construction of the genome will be easier when the puzzle bricks are more specific (longer). It is worth to keep in mind however, that large k-mers utilise more data and space. <br>
+7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_<br>
+This step is relevant for assembly with de bruijn as it is sensitive to error. This step will reduce computational time. However, Megahit is a next generation assembler which does not apply read-correction. <br>
+8. _How different do different assemblers perform for the same data?_<br>
+There will be differences due to different algorithms. It is encouraged to choose an assembler based on the data one has - as it takes longer to assemble shorter reads, and therefore if one has longer reads one can reduce the computation time by choosing an appropriate algorithm. <br>
+9. _Can you see any other letter apart from AGTC in your assembly? If so, what are those?_<br>
+Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. <br>
 
 
 Evaluate the assembly with MetaQuast<br>
-Quality assesment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
+Quality assessment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
 For D1 found one species: Synechococcus with 1369 final contigs. <br>
 See metquast_report.html for more results. <br>
 More information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
