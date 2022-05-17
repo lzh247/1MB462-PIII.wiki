@@ -71,10 +71,7 @@ Scanning through the output there are no other letters detected. Not even when s
 
 
 ### Evaluate the assembly with MetaQuast<br>
-This is a quality assessment tool to evaluate metagenome assemblies. Produces Icarus for interactive visualisation. <br>
-For D1 found one species: Synechococcus with 1369 final contigs. <br>
-See metquast_report.html for more results. <br>
-For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
+This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
 
 
 To think about:
