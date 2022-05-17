@@ -1,4 +1,4 @@
-Presented here is a table as retrieved from [NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP090800&o=acc_s%3Aa), which was published with the article of which this project is based. Note that only the relevant data is presented here: two samples of DNA and the corresponding samples of RNA. 
+Presented here is a table as retrieved from [NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP090800&o=acc_s%3Aa), which was published with the article of which this project is based. Note that only the relevant data is presented here: two samples of DNA and the corresponding samples of RNA. In this project, the DNA from the SRR4342129 sample will be referred to as D1, together with the RNA of SRR4342137. Further, the DNA from the SRR4342133 sample together with the RNA from the SRR4342139 sample will be referred to as D3. <br>
 
 
 
