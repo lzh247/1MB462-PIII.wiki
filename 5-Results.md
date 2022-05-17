@@ -138,6 +138,7 @@ idea of kind of organism for further process of data. Can segregate the data or 
 
 
 ### Phylogenetic reconstruction with PhyloPhlan<br>
+This tools allows for an identification of the organisms present in the dead zone sample. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
 To think about:
 1. _How precise are the taxonomic ID’s you got?_
 2. _How could you improve them?_<br>
