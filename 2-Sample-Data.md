@@ -1,4 +1,4 @@
-Presented here is a table as retrieved from ..., which was published with the article of which this project is based. Note that only the relevant data is presented here: two samples of DNA and the corresponding samples of RNA. 
+Presented here is a table as retrieved from [NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP090800&o=acc_s%3Aa), which was published with the article of which this project is based. Note that only the relevant data is presented here: two samples of DNA and the corresponding samples of RNA. 
 
 
 
