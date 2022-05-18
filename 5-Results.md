@@ -124,7 +124,10 @@ Evaluates the MetaBat binning output by assessing the quality of (meta) genomes.
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
 _contamination of your genomes?_<br>
-CheckM places the organisms on a phylogenetic tree based on predictions, retrieves the genes that are present in that clade, and looks for those genes in the contigs. Here, completeness is the fraction of expected genes that are actually found in the sample bin. Contamination is based on the number of single copy genes that are present more than once. For metagenomic data, the chances for detecting contamination is high. <br>
+CheckM places the organisms on a phylogenetic tree based on predictions, retrieves the genes that are present in that clade, and looks for those genes in the contigs. Here, completeness is the fraction of expected genes that are actually found in the sample bin. Contamination is based on the number of single copy genes that are present more than once. For metagenomic data, the chances for detecting contamination is high. See the following tables for the results of this analysis.  <br>
+![image](https://user-images.githubusercontent.com/92080423/168987362-c2eec0d7-4094-476e-8d3a-adeec7f35111.png)
+![image](https://user-images.githubusercontent.com/92080423/168989816-19f3a610-1584-4a40-a3cb-f68c6a0a793a.png)
+
 2. _What is the difference between the estimates of “contamination” and “heterogeneity”?_<br>
 Contamination results from the presence of contigs from species that are more divergent, whereas heterogeneity results from the presence of contigs from multiple strains. If there are no multiple copies, the contig is classified with heterogeneity. <br>
 3. _How precise are the taxonomic ID’s you initially got?_<br>
