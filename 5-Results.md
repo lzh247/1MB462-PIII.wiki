@@ -161,7 +161,9 @@ To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
 The features detected by Prokka and presented in the output tables are number of contigs, bases, CDS, rRNA, tRNA, rmRNA in addition to hypothetical proteins. The most reliable result are the RNA results, as these are conserved structures among organisms, and therefore it is easier to train algorithms like HMM to recognize them. 
 2. _How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?_<br>
-See the table below for the features detected in the contigs. In the paper which this analysis was based on there is no mention of the number of features detected, so no comparison can be performed. 
+See the table below for the features detected in the contigs, here showing a representation by the 10 first bins of the D1 sample. In the paper which this analysis was based on there is no mention of the number of features detected, so no comparison can be performed. 
+![image](https://user-images.githubusercontent.com/92080423/169045716-4e7f557e-8131-4825-a101-9fd26deb6c0f.png)
+
 3. _Why is it more difficult to do the functional annotation in eukaryotic genomes?_
 Eukaryotes have genomes that are more complex than prokaryotes. Prokaryotic genomes have a high gene density, whereas this is not true for eukaryotes. Eukaryotes have a high composition of repetitive regions, in addition to intron interspaced between exons. This allows for alternative splicing and the possibility of several proteins from the same genomic region. Further, not all exons have a start codon, thus the prediction algorithm needs to be more refined to recognise a gene. Finally, eukaryotic genomes include additional features that could confuse an algorithm, including enhancers and promoter regions. 
 4. _How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?_<br>
