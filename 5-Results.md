@@ -121,25 +121,18 @@ As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contig
 ***
 
 ### Evaluate the binning with CheckM<br>
-Evaluates the MetaBat binning output. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
+Evaluates the MetaBat binning output. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
 
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
-_contamination of your genomes?_
-completness: tool prodigal to identify genes, creates a phylogenetic tree. 
-locate genes: HMMER compares with prodigal, gives completeness of the bins. fraction of bins expected. 
-contamination: Based on number of single copy genes, should only be present once. Chance of finding contamination high for metagenomic data. 
-
-2. _What is the difference between the estimates of “contamination” and “heterogeneity”?_
-contamination: 
-hetero: checkm, based on contamination. Checks for multiple copies. if it does not have multiple copies it is classified as heterogeneity. 
-
-3. _How precise are the taxonomic ID’s you initially got?_
-Marker lineage high classes bacteria, archea, eukarya-archea, 
-not precise: kingdom to class. Few in family and phylum. Only to domain and class and order. 
-
-4. _Is it useful to have a rough ID of your assembled genome? Why?_
-idea of kind of organism for further process of data. Can segregate the data or handle it differently. if different classification. <br><br>
+_contamination of your genomes?_<br>
+CheckM places the organisms on a phylogenetic tree based on predictions, retrieves the genes that are present in that clade, and looks for those genes in the contigs. Here, completeness is the fraction of expected genes that are actually found in the sample bin. Contamination is based on the number of single copy genes that are present more than once. For metagenomic data, the chances for detecting contamination is high. <br>
+2. _What is the difference between the estimates of “contamination” and “heterogeneity”?_<br>
+Contamination results from the presence of contigs from species that are more divergent, whereas heterogeneity results from the presence of contigs from multiple strains. If there are no multiple copies, the contig is classified with heterogeneity. <br>
+3. _How precise are the taxonomic ID’s you initially got?_<br>
+Most of the bins were classified only to domain (bacteria and archea), some to the phyla Euryarchaeota and Proteobacteria , and there was one order of Actinomycetales and one class of Gammaproteobacteria. <br>
+4. _Is it useful to have a rough ID of your assembled genome? Why?_<br>
+It is in general good to have an idea of what organisms are included in a sample and a study, as it allows to segregate the data and handle it more specifically. This could potentially allow for faster analysis where less data is required. <br><br>
 
 ***
 
