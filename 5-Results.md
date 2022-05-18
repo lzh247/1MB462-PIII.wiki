@@ -1,4 +1,4 @@
-This page includes the results of the analyses, and the interpretation of the results, together with answers to the questions in the manual. <br><br>
+This page includes the descriptions of the different softwares, the results of the analyses together with answers to the questions in the manual. <br><br>
 
 ***
 
