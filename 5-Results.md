@@ -158,12 +158,18 @@ Wrong references may compromise further studies as there may be sequences in the
 ### Structural annotation with Prokka and functional annotation with Eggnoggmapper**<br>
 Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. <br><br>
 To think about:
-1. _What types of features are detected by the software? Which ones are more reliable a priori?_
-2. _How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?_
+1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
+The features detected by Prokka and presented in the output tables are number of contigs, bases, CDS, rRNA, tRNA, rmRNA in addition to hypothetical proteins. The most reliable result are the RNA results, as these are conserved structures among organisms, and therefore it is easier to train algorithms like HMM to recognize them. 
+2. _How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?_<br>
+See the table below for the features detected in the contigs. In the paper which this analysis was based on there is no mention of the number of features detected, so no comparison can be performed. 
 3. _Why is it more difficult to do the functional annotation in eukaryotic genomes?_
-4. _How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?_
-5. _How can you evaluate the quality of the obtained functional annotation?_
-6. _How comparable are the results obtained from two different structural annotation softwares?_<br><br>
+Eukaryotes have genomes that are more complex than prokaryotes. Prokaryotic genomes have a high gene density, whereas this is not true for eukaryotes. Eukaryotes have a high composition of repetitive regions, in addition to intron interspaced between exons. This allows for alternative splicing and the possibility of several proteins from the same genomic region. Further, not all exons have a start codon, thus the prediction algorithm needs to be more refined to recognise a gene. Finally, eukaryotic genomes include additional features that could confuse an algorithm, including enhancers and promoter regions. 
+4. _How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?_<br>
+Please see the table above. The term "hypothetical protein" is given if Prokka does not have a functional annotation of a predicted protein sequence in its database. One way to handle this problem would be to use another software with another database, where the sequence hopefully is recognised and annotated. 
+5. _How can you evaluate the quality of the obtained functional annotation?_<br>
+The quality could be evaluated by comparing the results to the results of the original paper, or to the reference genomes. However, as there are no reference genomes for this metagenome study, this is not applicable. However, it would be possible to compare the result to another annotation software with another database, and see if the results correspond. 
+6. _How comparable are the results obtained from two different structural annotation softwares?_<br>
+This analysis includes only one software and therefore cannot directly do a comparison, but in general the results from two different softwares could theoretically be different if the databases and algorithms differ. <br><br> 
 
 ***
 
