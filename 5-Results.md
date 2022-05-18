@@ -3,8 +3,7 @@ This page includes the descriptions of the different softwares, the results of t
 ***
 
 ### Trimming of RNA with _Trimmomatic_<br>
-Trimming raw RNA sequence reads (from Illumina fastq-files) to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. The applied parameters and their meaning: _threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36_. The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) <br><br>
-<br>
+Trimming raw RNA sequence reads (from Illumina fastq-files) to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. The applied parameters and their meaning: _threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36_. The parameters are retrieved from the Trimmomatic Manual for Paired End reads. For more information: [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
 * threads: Number of threads. <br>
 * phred33: Base quality encoding. <br>
 * LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped. <br>
