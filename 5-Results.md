@@ -3,7 +3,7 @@ This page includes the descriptions of the different softwares, the results of t
 ***
 
 ### Trimming of RNA with _Trimmomatic_<br>
-Trimming raw RNA sequence reads to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
+Trimming raw RNA sequence reads (from Illumina fastq-files) to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
 The applied parameters and their meaning: _threads 5 -phred33 and LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36_. <br>
 * threads: Number of threads. <br>
 * phred33: Base quality encoding. <br>
@@ -27,7 +27,7 @@ Please see above.<br><br>
 ***
 
 ### Quality control with FastQC and MultiQC<br>
-Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br><br>
+Quality control of short reads from high throughput sequencing pipelines, here on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br><br>
 
 To think about: <br>
 1. _What is the structure of a FASTQ file?<br>_
@@ -74,7 +74,7 @@ Scanning through the output there are no other letters detected. Not even when s
 ***
 
 ### Evaluate the assembly with MetaQuast<br>
-This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
+This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references, and accepts multiple assemblies. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
 
 To think about:
 1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_<br>
@@ -89,8 +89,8 @@ The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryo
 ***
 
 ### Map reads to contigs with BWA and samtools, and find depth<br>
-S for sam input and b for bam output. <br>
-samtools view -S -b <br>
+BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files. <br> <br>
+
 To think about (bwa):
 1. _What percentage of your reads map back to your contigs? Why do you think that is?_
 2. _What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_
@@ -110,7 +110,7 @@ To think about (samtools):
 ***
 
 ### Binning of DNA with MetaBat (including depth)<br>
-For metagenome binning, which automatically identifies genome bins. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). <br>
+For metagenome binning, which automatically identifies genome bins, by integration of empirical probabilistic distances of genome abundances and tetranucleotide frequency. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). <br><br>
 
 To think about:
 1. _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_<br>
@@ -121,7 +121,7 @@ As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contig
 ***
 
 ### Evaluate the binning with CheckM<br>
-Evaluates the MetaBat binning output. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
+Evaluates the MetaBat binning output by assessing the quality of (meta) genomes. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
 
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
@@ -137,7 +137,7 @@ It is in general good to have an idea of what organisms are included in a sample
 ***
 
 ### Phylogenetic reconstruction with PhyloPhlan<br>
-This tools allows for an identification of the organisms present in the dead zone sample. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
+This tools allows for an identification of the organisms present in the dead zone sample, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
 To think about:
 1. _How precise are the taxonomic ID’s you got?_<br>
 Two bins were classified to genus, and a few bins were classified to family, order and class. Six bins form sample D1 were not classified, and 16 bins of sample D3 were not classified. See the table below, where green background indicates high confidence, orange is medium, and yellow is low. <br>
@@ -152,6 +152,7 @@ Wrong references may compromise further studies as there may be sequences in the
 ***
 
 ### Structural annotation with Prokka and functional annotation with Eggnoggmapper**<br>
+Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. <br><br>
 To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_
 2. _How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?_
