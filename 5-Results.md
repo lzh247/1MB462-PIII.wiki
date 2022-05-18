@@ -1,5 +1,6 @@
 This page includes the results of the analyses, and the interpretation of the results, together with answers to the questions in the manual. <br><br>
 
+***
 
 ### Trimming of RNA with _Trimmomatic_<br>
 Trimming raw RNA sequence reads to remove adapters and low quality portions of the sequences. The low quality portions can be a result of imperfect sequencing technologies, where the quality is reduced closer to the ends of the reads. <br>
@@ -23,9 +24,10 @@ The evaluation with FastQC shows that Mean quality scores of the sequences have 
 4. _What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>_
 Please see above.<br><br>
 
+***
 
 ### Quality control with FastQC and MultiQC<br>
-Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br>
+Quality control on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br><br>
 
 To think about: <br>
 1. _What is the structure of a FASTQ file?<br>_
@@ -39,6 +41,7 @@ Overall, the quality is acceptable. The Mean quality scores (see image below) li
 4. _What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?_<br>
 Adapters (which is a necessity of Illumina) might be a quality issue if they are still present after trimming, however, as these will not align to the reference in subsequent steps, this should not be a problem. Further, PCR primers may confuse subsequent assemblers. Moreover, the sequence quality is lower towards the end of the read due to accumulation of errors during the sequencing cycles when nucleotides are incorporated. <br><br>
 
+***
 
 ### Assemble DNA to contigs with Megahit<br>
 NGS assembling of trimmed DNA metagenomes. Applicable for large and complex data, as true for metagenomic analyses. For more information: [Megahit Manual](https://github.com/voutcn/megahit) <br>
@@ -46,8 +49,7 @@ The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --
 * k-min: Minimum k-mer size accepted. <br>
 * k-max: Maximum k-mer size accepted. <br>
 * k-step: Increment of k-mer size per iteration. <br>
-* kmin-1pass: To adjust for low sequence depth. <br>
-
+* kmin-1pass: To adjust for low sequence depth. <br><br>
 
 To think about:
 1. _What information can you get from the plots and reports given by the assembler (if you get any)?_<br>
@@ -67,12 +69,12 @@ This step is relevant for assembly with de bruijn as it is sensitive to error. T
 8. _How different do different assemblers perform for the same data?_<br>
 There will be differences due to different algorithms. It is encouraged to choose an assembler based on the data one has - as it takes longer to assemble shorter reads, and therefore if one has longer reads one can reduce the computation time by choosing an appropriate algorithm. <br>
 9. _Can you see any other letter apart from AGTC in your assembly? If so, what are those?_<br>
-Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. <br>
+Scanning through the output there are no other letters detected. Not even when searching for for example "R" and "N" either. <br><br>
 
+***
 
 ### Evaluate the assembly with MetaQuast<br>
-This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br>
-
+This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
 
 To think about:
 1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_<br>
@@ -82,8 +84,9 @@ No reference assembly was used in this metagenomic study.
 3. _Why do you think your assembly is better/worse than the public one?_<br>
 Again, this question is not relevant for these analyses. 
 4. _When running MetaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_<br>
-The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryotes will therefore not be mapped back to the genomes in the reference list. Further, novel pieces will not map back to any genomes as they do not have a reference sequence. This is particularly true for this study as the aim was to sequence uncultivated bacterial lineages of the dead zone. If the aim of a study is to detect prokaryotes with references, then one would expect a good assembly, and a bad one would be problematic. However, this is not the case with these analyses. <br> 
+The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryotes will therefore not be mapped back to the genomes in the reference list. Further, novel pieces will not map back to any genomes as they do not have a reference sequence. This is particularly true for this study as the aim was to sequence uncultivated bacterial lineages of the dead zone. If the aim of a study is to detect prokaryotes with references, then one would expect a good assembly, and a bad one would be problematic. However, this is not the case with these analyses. <br><br>
 
+***
 
 ### Map reads to contigs with BWA and samtools, and find depth<br>
 S for sam input and b for bam output. <br>
@@ -102,8 +105,9 @@ To think about (samtools):
 3. _How many SNPs and INDELs do you get?_
 4. _How is the quality of those variants?_
 5. _What is the difference between the variant quality, the mapping quality and the fastq quality?_
-6. _How are these variantes distributed along the genome?_
+6. _How are these variantes distributed along the genome?_<br><br>
 
+***
 
 ### Binning of DNA with MetaBat (including depth)<br>
 For metagenome binning, which automatically identifies genome bins. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). <br>
@@ -112,8 +116,9 @@ To think about:
 1. _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_<br>
 The tetranucleotide frequency is a frequency based on tetranucleotides, which are k-mers of length 4. Specific microorganisms have specific tetranucleotide biases, and can therefore be clustered based on this value. Further, the contig coverage is the number of times a sequence is present in a specific contig, and this information is useful as one expects sequences from the same organisms to be represented equally in the assembly. 
 2. _Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?_<br>
-As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored in binning. <br>
+As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored in binning. <br><br>
 
+***
 
 ### Evaluate the binning with CheckM<br>
 Evaluates the MetaBat binning output. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
@@ -134,8 +139,9 @@ Marker lineage high classes bacteria, archea, eukarya-archea,
 not precise: kingdom to class. Few in family and phylum. Only to domain and class and order. 
 
 4. _Is it useful to have a rough ID of your assembled genome? Why?_
-idea of kind of organism for further process of data. Can segregate the data or handle it differently. if different classification. 
+idea of kind of organism for further process of data. Can segregate the data or handle it differently. if different classification. <br><br>
 
+***
 
 ### Phylogenetic reconstruction with PhyloPhlan<br>
 This tools allows for an identification of the organisms present in the dead zone sample. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
@@ -152,8 +158,9 @@ Wrong references may compromise further studies as there may be sequences in the
 3, 5, 8, 10: cenarchaeum symbiosum, archea psychrophil of marine swamps
 6: nitrosopumilus maritimus, archea seawater
 4, 7: Aciduliprofundum boonei, archea from acidic hypothermal vents 
-11: methylocella palustris, bacterium oxidising methane
+11: methylocella palustris, bacterium oxidising methane<br><br>
 
+***
 
 ### Structural annotation with Prokka and functional annotation with Eggnoggmapper**<br>
 To think about:
@@ -162,17 +169,22 @@ To think about:
 3. _Why is it more difficult to do the functional annotation in eukaryotic genomes?_
 4. _How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?_
 5. _How can you evaluate the quality of the obtained functional annotation?_
-6. _How comparable are the results obtained from two different structural annotation softwares?_
+6. _How comparable are the results obtained from two different structural annotation softwares?_<br><br>
+
+***
 
 ### Map RNA reads to DNA contigs with BWA<br>
 
 ### Read RNA coverage with samtools<br>
 
+***
 
 ### Differential expression with htseq<br>
 To think about:
 1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
-2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?<br><br>
+
+***
 
 ### Microbial profiling with Metaphlan<br>
 This analysis will give the relative abundances of viruses, bacteria and archea based on clade-specific marker genes identified from refrence genomes. This allows for unambigous taxonomic assignments and estimation of the relative abundance of organisms. For more information: [MetaPhlan Manual](https://github.com/biobakery/MetaPhlAn). <br>
