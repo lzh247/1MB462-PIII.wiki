@@ -176,8 +176,32 @@ This analysis is focused only one software and therefore cannot directly do a co
 ***
 
 ### Map RNA reads to DNA contigs with BWA<br>
+To think about (bwa):
+1. _What percentage of your reads map back to your contigs? Why do you think that is?_<br>
+
+2. _What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_<br>
+In eukaryotes the genetic regions of the genome includes not only exons but also introns. This means that a predicted genetic sequence may not translate to one continous amino acid sequence, as the exons are intersperced with introns. This may lead to mRNA reads not mapping properly back to the genes in the chromosome. On the other hand, prokaryotes do not have introns and therefore this problem will not arise. 
+3. _What percentage of reads map to genes?_<br>
+4. _How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?_<br>
+5. _What do you interpret from your read coverage differences across the genome?_<br>
+Read coverage differences across the genome may be a result of different factors, for example different expression levels across the genome or the number of bins. 
+6. _Do you see big differences between replicates?_<br>
+There is only one replicate per sample in this analysis. <br>
 
 ### Read RNA coverage with samtools<br>
+To think about (samtools):
+1. _What is the structure of a SAM file, and how does it relate to a BAM file?_<br>
+The SAM file (Sequence Alignment Map) stores aligned sequences in a specific format. The text is tab-delimited, and includes sections that are mandatory (11 in total), and sections that are optional, like the header section. The BAM file is a binary SAM file, which compresses the information to binary values which requires less memory to store. 
+2. _What is the structure of vcf and bcf files?_<br>
+The vcf file (Variant Call Format) stores variant data of a sequence, for example information on SNPs. This file may include a header and information on meta data, in addition to the variant data. A bcf file is a binary vcf file. 
+3. _How many SNPs and INDELs do you get?_<br>
+This study does not focus on the SNPs and indels, as the study is metagenomic and the aim is to determine the organisms present. Therefore there is no data on SNPs nor indels. 
+4. _How is the quality of those variants?_<br>
+Cannot be assessed. 
+5. _What is the difference between the variant quality, the mapping quality and the fastq quality?_<br>
+Cannot be assessed. 
+6. _How are these variantes distributed along the genome?_<br>
+Cannot be assessed. <br><br>
 
 ***
 
