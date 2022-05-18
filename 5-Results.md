@@ -183,8 +183,15 @@ This analysis is focused only one software and therefore cannot directly do a co
 
 ### Differential expression with htseq<br>
 To think about:
-1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
-2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?<br><br>
+1. _What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?_<br>
+Please see the figures below. From the graphs, it is observed that only a few genes are expressed, and of the expressed genes they are only present in low copy numbers. The number of counts that would indicate that a gene is expressed depends on the nature of the gene. A housekeeping gene would be expected to have a high expression continuously, whereas this will not be true for a low expression gene that has to be triggered for expression. 
+![image](https://user-images.githubusercontent.com/92080423/169053040-2354d5bd-6253-4153-b1a2-14b43d76a49d.png)
+![image](https://user-images.githubusercontent.com/92080423/169053148-7a4ab045-181b-4110-9332-28053f132be7.png)
+
+
+2. _In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts_?<br>
+An analysis on differential expression requires samples from different conditions to compare the expression levels between these. In this analysis, only two samples are included (D1 and D3), which have been collected at the same time. We cannot know the effect of the conditions on the expression level from this data only. Moreover, due to the low gene count, the statistical power of an analysis would be weak. 
+<br>
 
 ***
 
