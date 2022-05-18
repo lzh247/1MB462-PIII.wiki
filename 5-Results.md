@@ -139,19 +139,15 @@ It is in general good to have an idea of what organisms are included in a sample
 ### Phylogenetic reconstruction with PhyloPhlan<br>
 This tools allows for an identification of the organisms present in the dead zone sample. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
 To think about:
-1. _How precise are the taxonomic ID’s you got?_
+1. _How precise are the taxonomic ID’s you got?_<br>
+Two bins were classified to genus, and a few bins were classified to family, order and class. Six bins form sample D1 were not classified, and 16 bins of sample D3 were not classified. See the table below, where green background indicates high confidence, orange is medium, and yellow is low. <br>
+![image](https://user-images.githubusercontent.com/92080423/168977683-9e0c1b37-c95f-479d-b556-373c9086eb55.png)
+![image](https://user-images.githubusercontent.com/92080423/168977717-2bf2bf22-ae74-4aaa-9f8f-5a08b68d2f9b.png)
+
 2. _How could you improve them?_<br>
 To improve the IDs different softwares with different databases would be required. From this, a consensus could be created with the data from the different databases. 
 3. _What are the implications of erroneous IDs to the analyses?_<br>
-Wrong references may compromise further studies as there may be sequences in the data that are not in the references, and they will therefore not be detected. Further, if an analysis requires taxonomic information of a sequence, and this information is faulty, the issues will propagate down the pipeline. <br>
-
-(in progress) <br>
-1, 9, 12: Streptomyces griseoaurantiacus, bacterium from marine sediment
-2: bifidobacterium lactis, bacterium in digestive tract
-3, 5, 8, 10: cenarchaeum symbiosum, archea psychrophil of marine swamps
-6: nitrosopumilus maritimus, archea seawater
-4, 7: Aciduliprofundum boonei, archea from acidic hypothermal vents 
-11: methylocella palustris, bacterium oxidising methane<br><br>
+Wrong references may compromise further studies as there may be sequences in the data that are not in the references, and they will therefore not be detected. Further, if an analysis requires taxonomic information of a sequence, and this information is faulty, the issues will propagate down the pipeline. <br><br>
 
 ***
 
