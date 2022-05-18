@@ -139,6 +139,9 @@ It is in general good to have an idea of what organisms are included in a sample
 
 ### Phylogenetic reconstruction with PhyloPhlan<br>
 This tools allows for an identification of the organisms present in the dead zone sample, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
+![image](https://user-images.githubusercontent.com/92080423/168996260-038a6541-b6b9-48d8-ba36-191df1ba83b3.png)
+![image](https://user-images.githubusercontent.com/92080423/168996431-017a6d81-0c7b-482a-8a0d-256e1d4eeee7.png)
+
 To think about:
 1. _How precise are the taxonomic ID’s you got?_<br>
 Two bins were classified to genus, and a few bins were classified to family, order and class. Six bins form sample D1 were not classified, and 16 bins of sample D3 were not classified. See the table below, where green background indicates high confidence, orange is medium, and yellow is low. <br>
