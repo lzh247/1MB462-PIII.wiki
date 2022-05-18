@@ -156,7 +156,7 @@ Wrong references may compromise further studies as there may be sequences in the
 ***
 
 ### Structural annotation with Prokka and functional annotation with Eggnoggmapper**<br>
-Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper) <br><br>
+Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Prokka ](https://github.com/tseemann/prokka) and [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper) <br><br>
 To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
 The features detected by Prokka and presented in the output tables are number of contigs, bases, CDS, rRNA, tRNA, rmRNA in addition to hypothetical proteins. The most reliable result are the RNA results, as these are conserved structures among organisms, and therefore it is easier to train algorithms like HMM to recognize them. Eggnoggmapper results includes among other features the E-value of hits, in addition to hypothetical proteins. 
