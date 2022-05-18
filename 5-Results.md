@@ -180,7 +180,9 @@ To think about:
 ### Microbial profiling with Metaphlan<br>
 This analysis will give the relative abundances of viruses, bacteria and archea based on clade-specific marker genes identified from refrence genomes. This allows for unambigous taxonomic assignments and estimation of the relative abundance of organisms. For more information: [MetaPhlan Manual](https://github.com/biobakery/MetaPhlAn). <br>
 
-This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. 
+This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. See the below table for a summary, including examples of species detected by the Metaphlan tool. 
+![image](https://user-images.githubusercontent.com/92080423/168995023-1abea295-1165-433a-b40e-9c66a0144fbd.png)
+
 
 
 
