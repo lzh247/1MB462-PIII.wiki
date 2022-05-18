@@ -9,7 +9,7 @@ Trimming raw RNA sequence reads (from Illumina fastq-files) to remove adapters a
 * LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped. <br>
 * TRAILING: Remove low quality from the end of the sequence by specifying the minimum quality required to keep a base. <br>
 * SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required. <br>
-* MINLEN: Removes reads that falls below the specified minimum length. <br> 
+* MINLEN: Removes reads that falls below the specified minimum length. <br> <br>
 
 To think about:<br>
 1. _How many reads have been discarded after trimming?<br>_
