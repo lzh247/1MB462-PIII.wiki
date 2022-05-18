@@ -33,7 +33,7 @@ The _fastq _file includes a label beginning with @ in the first line, the sequen
 2. _How is the quality of the data stored in the FASTQ files? How are paired reads identified?_ <br>
 The data quality is stored as a q-score, where for example a q-score of 5 has the ASCII code 38, which translates to the symbol &. Each ASCII character represents a different phred score. Paired reads are identified by R1 and R2 fastq files.<br>
 3. _How is the quality of your data?_ <br>
-Overall, the quality is acceptable. The Mean quality scores (see image below) lie between a phred score of 30 and 40. All sequences have a single distribution for the Per sequence quality score in the FastQC report. From Sequence duplication level (see image below) it is shown that all sequences have primarily one copy of each read, some reads have two copies, and a few reads have more than 10 copies. This constitutes a diverse library. Note that GC quality checks are irrelevant as this study is metagenomic, and the GC content cannot be averaged over all species to give an insightful output. <br>
+Overall, the quality is acceptable. The Mean quality scores (see image below) lie between a phred score of 30 and 40 (Note that the red lines are the RNA sequences before trimming). All sequences have a single distribution for the Per sequence quality score in the FastQC report. From Sequence duplication level (see image below) it is shown that all sequences have primarily one copy of each read, some reads have two copies, and a few reads have more than 10 copies. This constitutes a diverse library. Note that GC quality checks are irrelevant as this study is metagenomic, and the GC content cannot be averaged over all species to give an insightful output. <br>
 ![image](https://user-images.githubusercontent.com/92080423/168617768-767bdb3f-31e8-48b4-8a31-de6e502dfc60.png)
 ![image](https://user-images.githubusercontent.com/92080423/168617792-5f9177d0-e7fa-4c64-99c1-2bbacf3154e2.png)
 4. _What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?_<br>
@@ -177,7 +177,7 @@ To think about:
 ### Microbial profiling with Metaphlan<br>
 This analysis will give the relative abundances of viruses, bacteria and archea based on clade-specific marker genes identified from refrence genomes. This allows for unambigous taxonomic assignments and estimation of the relative abundance of organisms. For more information: [MetaPhlan Manual](https://github.com/biobakery/MetaPhlAn). <br>
 
-This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruseswere all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. 
+This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. 
 
 
 
