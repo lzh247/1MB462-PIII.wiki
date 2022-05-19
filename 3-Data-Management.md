@@ -2,7 +2,7 @@ The data from this project has been managed in linux-run UPPMAX, and specific da
 
 An example path to retrieve a specific script: _/home/lihu6475/1MB462-PIII/scripts/1a_trim_RNA.sh_ <br>
 An example path to retrieve an analysis output in my private directory: _/home/lihu6475/1MB462-PIII/analyses/1_quality_control/multiqc_report.html_ <br>
-An example path to retrieve an analysis output in the shared directory: _/proj/genomeanalysis2022/nobackup/work/lihu6475/6_extra_analyses/metaphlan/metagenome_profile.txt_ <br>
+An example path to retrieve an analysis output in the shared directory: _/proj/genomeanalysis2022/nobackup/work/lihu6475/6_extra_analyses/metaphlan/metagenome_profile.txt_ <br><br>
 
 
 An extract of how the directories are related, showing only a minor sample of analysis data, data and scripts: <br>
