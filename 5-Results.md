@@ -1,4 +1,4 @@
-This page includes the descriptions of the different softwares, the results of the analyses together with answers to the questions in the manual. <br><br>
+This page includes the descriptions of the different softwares, the results of the analyses together with answers to the questions in the manual. Please see [6 Biological Interpretation and Concluding Remarks](https://github.com/lzh247/1MB462-PIII/wiki/6-Biological-Interpretation-and-Concluding-Remarks) for evaluation of the analyses performed. <br><br>
 
 ***
 
@@ -13,23 +13,23 @@ Trimming raw RNA sequence reads (from Illumina fastq-files) to remove adapters a
 
 To think about:<br>
 1. _How many reads have been discarded after trimming?<br>_
-For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2 % was removed. <br>
-For D3 there were originally ((481 113 + 731 927) / 2 = 606 520.0). After trimming, there were ((352 238 + 410 939) / 2) = 381 588.5). This means that 37.1 % was removed. <br>
+For D1 there were originally ((638 804 + 735 623) / 2 = 687 213.5). These numbers are retrieved from the FastQC results, and are averaged due to the pair end sequencing. After trimming, there were ((490 454 + 546 467) / 2 = 518 460.5). This means that 24.2% of the reads were removed. <br>
+For D3 there were originally ((481 113 + 731 927) / 2 = 606 520.0). After trimming, there were ((352 238 + 410 939) / 2) = 381 588.5). This means that 37.1% of the reads were removed. <br>
 2. _How can this affect your future analyses and results?<br>_
-Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline. However, if performing de novo assembly, it is crucial to remove the adapter sequences. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
+Trimming removes low sequencing quality bases, as detected with the ASCII scores in the fastq-files. Trimming may also remove adapter sequences; however, this is not critical in this step, as these regions will not align to the references further down the pipeline and will therefore not corrupt the results. However, if performing de novo assembly, it is crucial to remove the adapter sequences. When trimming, it is important to keep in mind that discarding a large number of reads can lead to an incomplete transcriptome, thus one has to find a balance between removing low quality bases and not removing too much data. <br>
 3. _How is the quality of your data after trimming?<br>_
-The evaluation with FastQC shows that Mean quality scores of the sequences have increased, with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
+The evaluation with FastQC shows that Mean quality scores of the sequences have increased (See image below), with an increase in phred score from >20 (indicating a precision of base calling to 99%) to >30 (precision of 99.9% - in other words 1 per 1000 nucleotides may be faulty). In FastQC, a phred value >30 is the green area and considered acceptable. <br>
 4. _What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>_
-Please see above.<br><br>
+Please see the description above.<br><br>
 
 ***
 
 ### Quality control with FastQC and MultiQC<br>
-Quality control of short reads from high throughput sequencing pipelines, here on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC)<br><br>
+Quality control of short reads from high throughput sequencing pipelines, here on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC).<br><br>
 
 To think about: <br>
 1. _What is the structure of a FASTQ file?<br>_
-The _fastq _file includes a label beginning with @ in the first line, the sequence in the second (and subsequent) line(s), followed by the q-score which is based on ASCII characters. <br>
+The fastq file is structured to include specific details in specific lines. The first line includes a label of the sequence beginning with the symbol @, the sequence is included in the second (and subsequent) line(s), followed by the q-score which is based on ASCII characters. <br>
 2. _How is the quality of the data stored in the FASTQ files? How are paired reads identified?_ <br>
 The data quality is stored as a q-score, where for example a q-score of 5 has the ASCII code 38, which translates to the symbol &. Each ASCII character represents a different phred score. Paired reads are identified by R1 and R2 fastq files.<br>
 3. _How is the quality of your data?_ <br>
@@ -42,8 +42,7 @@ Adapters (which is a necessity of Illumina) might be a quality issue if they are
 ***
 
 ### Assemble DNA to contigs with Megahit<br>
-NGS assembling of trimmed DNA metagenomes. Applicable for large and complex data, as true for metagenomic analyses. For more information: [Megahit Manual](https://github.com/voutcn/megahit) <br>
-The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1._ <br>
+NGS assembling of trimmed DNA metagenomes. Applicable for large and complex data, as true for metagenomic analyses. For more information: [Megahit Manual](https://github.com/voutcn/megahit).The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1._ <br>
 * k-min: Minimum k-mer size accepted. <br>
 * k-max: Maximum k-mer size accepted. <br>
 * k-step: Increment of k-mer size per iteration. <br>
@@ -56,11 +55,11 @@ For this analysis no plots nor reports were obtained. The results were given as 
 Files with intermediate contigs are produced during the assembly. These are using different k-mer lengths as part of the procedure, before the results are collected to the final output. <br>
 3. _How many contigs do you expect? How many do you obtain?_<br>
 The article of which these analyses are based does not include the number of contigs, therefore it is difficult to argue for an expectation. However, from this Megahit run it is obtained 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133). <br>
-4._ What is the difference between a ‘contig’ and a ‘unitig’?<br>_
-A contig is a set of sequencing reads that overlap to a continuous region. A unitig is a special high confidence contig. For a contig to be classified as a unitig it has to be fully consistent with all present data (including reads, overlaps and constraints), and there will be no alternative compositions.  <br>
+4. _What is the difference between a ‘contig’ and a ‘unitig’?<br>_
+A contig is a set of sequencing reads that overlap to a continuous region. A unitig is a special high confidence contig. For a contig to be classified as a unitig it has to be fully consistent with all present data (including reads, overlaps and constraints), and there should not be any alternative compositions.  <br>
 5. _What is the difference between a ‘contig’ and a ‘scaffold’?_<br>
 Contigs compose scaffolds. A scaffold is a collection of continuous contigs, however gaps may be included. <br>
-6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_<br>
+6. _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?_<br>
 A k-mer is a nucleotide sequence of a certain length, and the term is applied to evaluate the quality of sequence reads. For a smaller k-mer the resolution will theoretically be higher, as lower k-mers are more likely to overlap. This was originally good for the creation of de bruijn graphs (today outdated). A bigger k-mer can be used to align more complete sequences, as high are less likely to overlap, however the construction of the genome will be easier when the puzzle bricks are more specific (longer). It is worth to keep in mind however, that large k-mers utilise more data and space. <br>
 7. _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_<br>
 This step is relevant for assembly with de bruijn as it is sensitive to error. This step will reduce computational time. However, Megahit is a next generation assembler which does not apply read-correction. <br>
@@ -72,13 +71,13 @@ Scanning through the output there are no other letters detected. Not even when s
 ***
 
 ### Evaluate the assembly with MetaQuast<br>
-This is a quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references, and accepts multiple assemblies. Produces Icarus for interactive visualisation. See [metquast_D1_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D1_report.html) and [metquast_D3_report.html](file:///C:/Users/Linn/OneDrive%20-%20Uppsala%20universitet/UU/Period4/1MB462/metaquast_D3_report.html) for detailed results. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
+A quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references, and accepts multiple assemblies. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
 
 To think about:
 1. _What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_<br>
-N50 statistics defines assembly quality in terms of contiguity: meaning overlapping sequences. The value is the sequence length of the shortest contig at 50% of total genome length. This will show how fragmented the assembly is. However, this value is not informative in metagenomic studies, as assemblers are expected to be fragmented. N90 is the length of the shortest contig at 90% of the total genome length. Even though these measures are not applicable to metagenomic studied, N50 is in general the most useful in other genomic studies. 
+N50 statistics define assembly quality in terms of contiguity: meaning overlapping sequences. The value is the sequence length of the shortest contig at 50% of total genome length. This will show how fragmented the assembly is. However, this value is not informative in metagenomic studies, as assemblers are expected to be fragmented. N90 is the length of the shortest contig at 90% of the total genome length. Even though these measures are not applicable to metagenomic studied, N50 is in general the most useful in other genomic studies. 
 2. _How does your assembly compare with the reference assembly? What can have caused the differences?_<br>
-No reference assembly was used in this metagenomic study. 
+No reference assembly was used in this metagenomic study. However, differences are expected if different algorithm with different parameters are applied.
 3. _Why do you think your assembly is better/worse than the public one?_<br>
 Again, this question is not relevant for these analyses. 
 4. _When running MetaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_<br>
@@ -87,66 +86,50 @@ The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryo
 ***
 
 ### Map reads to contigs with BWA and samtools, and find depth<br>
-BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files. <br> <br>
-
-To think about (bwa):
-1. _What percentage of your reads map back to your contigs? Why do you think that is?_
-2. _What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_
-3. _What percentage of reads map to genes?_
-4. _How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?_
-5. _What do you interpret from your read coverage differences across the genome?_
-6. _Do you see big differences between replicates?_
-
-To think about (samtools):
-1. _What is the structure of a SAM file, and how does it relate to a BAM file?_
-2. _What is the structure of vcf and bcf files?_
-3. _How many SNPs and INDELs do you get?_
-4. _How is the quality of those variants?_
-5. _What is the difference between the variant quality, the mapping quality and the fastq quality?_
-6. _How are these variantes distributed along the genome?_<br><br>
+BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. This can be applied to find the depth of the assemblies, which will further be applied to the binning analyses. Answers to the bwa question from the manual are found  further down this page, under ... <br> <br>
 
 ***
 
-### Binning of DNA with MetaBat (including depth)<br>
-For metagenome binning, which automatically identifies genome bins, by integration of empirical probabilistic distances of genome abundances and tetranucleotide frequency. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). <br><br>
+### Binning of DNA with MetaBat (with and without depth)<br>
+For metagenome binning, which automatically identifies genome bins, by integration of empirical probabilistic distances of genome abundances and tetranucleotide frequency. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). Binning was performed on the assemblies with and without depth file. The number of bins without the depth parameter included were 12 and 21 for D1 and D3 respectively, and 17 and 30 for D1 and D3 when depth was included. <br><br>
 
 To think about:
 1. _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_<br>
 The tetranucleotide frequency is a frequency based on tetranucleotides, which are k-mers of length 4. Specific microorganisms have specific tetranucleotide biases, and can therefore be clustered based on this value. Further, the contig coverage is the number of times a sequence is present in a specific contig, and this information is useful as one expects sequences from the same organisms to be represented equally in the assembly. 
 2. _Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?_<br>
-As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored in binning. <br><br>
+As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored with binning. <br><br>
 
 ***
 
 ### Evaluate the binning with CheckM<br>
-Evaluates the MetaBat binning output by assessing the quality of (meta) genomes. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki)<br>
+Evaluates the MetaBat binning output by assessing the quality of (meta) genomes. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki).<br><br>
 
 To think about:
 1. _How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and_
 _contamination of your genomes?_<br>
 CheckM places the organisms on a phylogenetic tree based on predictions, retrieves the genes that are present in that clade, and looks for those genes in the contigs. Here, completeness is the fraction of expected genes that are actually found in the sample bin. Contamination is based on the number of single copy genes that are present more than once. For metagenomic data, the chances for detecting contamination is high. See the following tables for the results of this analysis.  <br>
-![image](https://user-images.githubusercontent.com/92080423/168987362-c2eec0d7-4094-476e-8d3a-adeec7f35111.png)
-![image](https://user-images.githubusercontent.com/92080423/168990161-77a56e99-af23-4a44-a509-46fae1a30d8f.png)
+![image](https://user-images.githubusercontent.com/92080423/169266664-a432dbcd-9713-40c3-b534-acbe82f700fc.png)
+![image](https://user-images.githubusercontent.com/92080423/169266750-caf92e89-6660-4fdf-b66e-c71ed42b5bc6.png)
 
 2. _What is the difference between the estimates of “contamination” and “heterogeneity”?_<br>
 Contamination results from the presence of contigs from species that are more divergent, whereas heterogeneity results from the presence of contigs from multiple strains. If there are no multiple copies, the contig is classified with heterogeneity. <br>
 3. _How precise are the taxonomic ID’s you initially got?_<br>
-Most of the bins were classified only to domain (bacteria and archea), some to the phyla Euryarchaeota and Proteobacteria , and there was one order of Actinomycetales and one class of Gammaproteobacteria. <br>
+Most of the bins were classified only to domain (bacteria and archea), some to the phyla Euryarchaeota and Proteobacteria, and there was one order of Actinomycetales and one class of Gammaproteobacteria. <br>
 4. _Is it useful to have a rough ID of your assembled genome? Why?_<br>
 It is in general good to have an idea of what organisms are included in a sample and a study, as it allows to segregate the data and handle it more specifically. This could potentially allow for faster analysis where less data is required. <br><br>
 
 ***
 
 ### Phylogenetic reconstruction with PhyloPhlan<br>
-This tools allows for an identification of the organisms present in the dead zone sample, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan)<br>
+This tools allows for an identification of the organisms present in the dead zone sample from the Gulf of Mexico, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan). The resulting images below are yellow for D1 and green for D3. <br>
 ![image](https://user-images.githubusercontent.com/92080423/168996260-038a6541-b6b9-48d8-ba36-191df1ba83b3.png)
 ![image](https://user-images.githubusercontent.com/92080423/168996431-017a6d81-0c7b-482a-8a0d-256e1d4eeee7.png)
 
 To think about:
 1. _How precise are the taxonomic ID’s you got?_<br>
-Two bins were classified to genus, and a few bins were classified to family, order and class. Six bins form sample D1 were not classified, and 16 bins of sample D3 were not classified. See the table below, where green background indicates high confidence, orange is medium, and yellow is low. <br>
-![image](https://user-images.githubusercontent.com/92080423/168977683-9e0c1b37-c95f-479d-b556-373c9086eb55.png)
-![image](https://user-images.githubusercontent.com/92080423/168977717-2bf2bf22-ae74-4aaa-9f8f-5a08b68d2f9b.png)
+Two bins were classified to genus, and a few bins were classified to family, order and class. Six bins form sample D1 were not classified, and 16 bins of sample D3 were not classified. See the table below, where green background indicates high confidence, orange is medium, and yellow is low confidence. <br>
+![image](https://user-images.githubusercontent.com/92080423/169266955-c068ac62-f24a-4bae-a89d-d7f0c11a0b71.png)
+![image](https://user-images.githubusercontent.com/92080423/169267027-beb44333-eb2d-48ab-85ab-3653ea6222d0.png)
 
 2. _How could you improve them?_<br>
 To improve the IDs different softwares with different databases would be required. From this, a consensus could be created with the data from the different databases. 
@@ -176,6 +159,7 @@ This analysis is focused only one software and therefore cannot directly do a co
 ***
 
 ### Map RNA reads to DNA contigs with BWA<br>
+Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files.
 To think about (bwa):
 1. _What percentage of your reads map back to your contigs? Why do you think that is?_<br>
 
