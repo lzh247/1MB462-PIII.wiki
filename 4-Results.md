@@ -1,4 +1,4 @@
-This page includes the descriptions of the different softwares, the results of the analyses together with answers to the questions in the manual. Please see [5 Biological Interpretation and Concluding Remarks](https://github.com/lzh247/1MB462-PIII/wiki/6-Biological-Interpretation-and-Concluding-Remarks) for evaluation of the analyses performed. <br><br>
+This page includes the descriptions of the different softwares, the results of the analyses together with answers to the questions in the manual. Please see [5 Biological Interpretation and Concluding Remarks](https://github.com/lzh247/1MB462-PIII/wiki/5-Biological-Interpretation-and-Concluding-Remarks) for evaluation of the analyses performed. <br><br>
 
 ***
 
