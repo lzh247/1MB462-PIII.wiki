@@ -24,7 +24,7 @@ Please see the description above.<br><br>
 
 ***
 
-### Quality control with FastQC and MultiQC<br>
+### Quality control with _FastQC _and _MultiQC_<br>
 Quality control of short reads from high throughput sequencing pipelines, here on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC).<br><br>
 
 To think about: <br>
@@ -41,7 +41,7 @@ Adapters (which is a necessity of Illumina) might be a quality issue if they are
 
 ***
 
-### Assemble DNA to contigs with Megahit<br>
+### Assemble DNA to contigs with _Megahit_<br>
 NGS assembling of trimmed DNA metagenomes. Applicable for large and complex data, as true for metagenomic analyses. For more information: [Megahit Manual](https://github.com/voutcn/megahit).The applied parameters and their meaning: _--k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1._ <br>
 * k-min: Minimum k-mer size accepted. <br>
 * k-max: Maximum k-mer size accepted. <br>
@@ -70,7 +70,7 @@ Scanning through the output there are no other letters detected. Not even when s
 
 ***
 
-### Evaluate the assembly with MetaQuast<br>
+### Evaluate the assembly with _MetaQuast_<br>
 A quality assessment tool to evaluate metagenome assemblies. Includes genome statistics with and without references, and accepts multiple assemblies. For more information: [MetaQuast Manual](http://quast.sourceforge.net/docs/manual.html) <br><br>
 
 To think about:
@@ -85,7 +85,7 @@ The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryo
 
 ***
 
-### Map reads to contigs with BWA, and find depth<br>
+### Map reads to contigs with _BWA_, and find depth<br>
 BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. This can be applied to find the depth of the assemblies, which will further be applied to the binning analyses. Answers to the bwa question from the manual are found  further down this page, under _Map RNA reads to DNA contigs with BWA and samtools_. <br> <br>
 
 ***
@@ -101,7 +101,7 @@ As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contig
 
 ***
 
-### Evaluate the binning with CheckM<br>
+### Evaluate the binning with _CheckM_<br>
 Evaluates the MetaBat binning output by assessing the quality of (meta) genomes. Creates a table with information on completeness, contamination and strain heterogeneity among other values. For more information: [CheckM Manual](https://github.com/Ecogenomics/CheckM/wiki).<br><br>
 
 To think about:
@@ -120,7 +120,7 @@ It is in general good to have an idea of what organisms are included in a sample
 
 ***
 
-### Phylogenetic reconstruction with PhyloPhlan<br>
+### Phylogenetic reconstruction with _PhyloPhlan_<br>
 This tools allows for an identification of the organisms present in the dead zone sample from the Gulf of Mexico, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan). The resulting images below are yellow for D1 and green for D3. <br>
 ![image](https://user-images.githubusercontent.com/92080423/168996260-038a6541-b6b9-48d8-ba36-191df1ba83b3.png)
 ![image](https://user-images.githubusercontent.com/92080423/168996431-017a6d81-0c7b-482a-8a0d-256e1d4eeee7.png)
@@ -138,7 +138,7 @@ Wrong references may compromise further studies as there may be sequences in the
 
 ***
 
-### Structural annotation with Prokka and functional annotation with Eggnoggmapper<br>
+### Structural annotation with _Prokka _and functional annotation with _Eggnoggmapper_<br>
 Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Prokka ](https://github.com/tseemann/prokka) and [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper). <br><br>
 To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
@@ -158,7 +158,7 @@ This analysis is focused only one software and therefore cannot directly do a co
 
 ***
 
-### Map RNA reads to DNA contigs with BWA and samtools<br>
+### Map RNA reads to DNA contigs with _BWA _and _samtools_<br>
 As already mentioned: BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files.<br><br>
 
 To think about (BWA):
@@ -180,7 +180,7 @@ Read coverage differences across the genome may be a result of different factors
 6. _Do you see big differences between replicates?_<br>
 There is only one replicate per sample in this analysis. <br><br>
 
-### Read RNA coverage with samtools<br>
+### Read RNA coverage with _samtools_<br>
 To think about (samtools):
 1. _What is the structure of a SAM file, and how does it relate to a BAM file?_<br>
 The SAM file (Sequence Alignment Map) stores aligned sequences in a specific format. The text is tab-delimited, and includes sections that are mandatory (11 in total), and sections that are optional, like the header section. The BAM file is a binary SAM file, which compresses the information to binary values which requires less memory to store. 
@@ -197,7 +197,7 @@ Cannot be assessed. <br><br>
 
 ***
 
-### Differential expression with htseq<br>
+### Differential expression with _htseq_<br>
 To think about:
 1. _What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?_<br>
 Please see the figures below. From the graphs, it is observed that only a few genes are expressed, and of the expressed genes they are only present in low copy numbers. The number of counts that would indicate that a gene is expressed depends on the nature of the gene. A housekeeping gene would be expected to have a high expression continuously, whereas this will not be true for a low expression gene that has to be triggered for expression. 
@@ -211,7 +211,7 @@ An analysis on differential expression requires samples from different condition
 
 ***
 
-### Microbial profiling with Metaphlan<br>
+### Microbial profiling with _Metaphlan_<br>
 This analysis will give the relative abundances of viruses, bacteria and archea based on clade-specific marker genes identified from refrence genomes. This allows for unambigous taxonomic assignments and estimation of the relative abundance of organisms. For more information: [MetaPhlan Manual](https://github.com/biobakery/MetaPhlAn). <br>
 
 This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. See the below table for a summary, including examples of species detected by the Metaphlan tool, with percentages given after each name. 
