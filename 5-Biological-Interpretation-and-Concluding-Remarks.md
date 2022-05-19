@@ -1,9 +1,3 @@
-Here goes something deep. 
-
-
-
-
-
 The article which this project aims to replicate (to some extent) raises some relevant questions for the state of seawaters today. There is a spread of the phenomenon "dead zones" - areas where the levels of oxygen in the top layer of the seawater is reduced, which results in loss of diversity of bigger animals in those areas. Further, this results in detrimental effect on the ecology, and the economy. The authors therefore wants to classify the organisms that are present, to increase the knowledge in this field. To classify the organism, and extended pipeline of bioinformatical analyses are applied, which has inspired the pipeline of this project. <br><br>
 
 In the article, the researchers primarily found bacteria and archaea species that are associated with anoxic environments. This was also the result of this project. <br><br>
