@@ -121,7 +121,7 @@ It is in general good to have an idea of what organisms are included in a sample
 ***
 
 ### Phylogenetic reconstruction with _PhyloPhlan_<br>
-This tools allows for an identification of the organisms present in the dead zone sample from the Gulf of Mexico, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan). The resulting images below are yellow for D1 and green for D3. <br>
+This tools allows for an identification of the organisms present in the dead zone sample from the Gulf of Mexico, by reconstructing accurate phylogenetic trees based on whole-genome sequence information. PhyloPhlan includes microbial genome characterisation and phylogenetic analysis. For more information: [PhyloPhlan Manual](https://github.com/biobakery/phylophlan). The resulting images below are yellow for D1 and green for D3, as presented with the application of [FigTree](https://github.com/rambaut/figtree). <br>
 ![image](https://user-images.githubusercontent.com/92080423/168996260-038a6541-b6b9-48d8-ba36-191df1ba83b3.png)
 ![image](https://user-images.githubusercontent.com/92080423/168996431-017a6d81-0c7b-482a-8a0d-256e1d4eeee7.png)
 
