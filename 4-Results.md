@@ -97,7 +97,7 @@ To think about:
 1. _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_<br>
 The tetranucleotide frequency is a frequency based on tetranucleotides, which are k-mers of length 4. Specific microorganisms have specific tetranucleotide biases, and can therefore be clustered based on this value. Further, the contig coverage is the number of times a sequence is present in a specific contig, and this information is useful as one expects sequences from the same organisms to be represented equally in the assembly. 
 2. _Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?_<br>
-As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. In the bins, there are ... contigs. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored with binning. <br><br>
+As already noted, there are 89 614 contigs for D1 (SRR4342129) and 88 130 contigs for D3 (SRR4342133) in the metagenome assembly. The number of contigs that have been binned are 3 963 and 7 214 respectively. The reason for fewer contigs in the bins compared to the assembly is due to shorter contigs will be ignored with binning. <br><br>
 
 ***
 
