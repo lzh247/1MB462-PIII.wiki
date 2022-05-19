@@ -12,7 +12,19 @@ The aim of this course project is to learn how to analyse metagenomic and metatr
 
 ***
 
-### Short overview of the procedure
+### Short overview of the project
+Metagenomic data from two samples (D1 and D3) collected from the Gulf of Mexico "Dead Zone", with both DNA and RNA, are included in this project. The goal is to identify the organisms and their function. To do so, the following steps and scripts were applied: <br>
+1. Trimming of RNA sample. The DNA sample was already trimmed before included in this project. See script **1a**. 
+2. Quality control of the sample sequences (DNA and RNA, trimmed and untrimmed). See scripts **1b** and **1c**.
+3. Assembly of the sequences to contigs, and evaluation of the assemblies. See scripts **2a** and **2b**. 
+4. Binning of the contigs, and evaluation of the binning. This step was performed twice, first without specifying the depth of the assemblies, then again with the depth information included from mapping of the DNA sequences to the bins. See scripts **3a**, **3b**, **3c**, **3d** and **3e**.
+5. Reconstruction of the phylogeny and creation of phylogenetic tree. See script **3f**.
+6. Annotation of the sequence, both structural and functional. See scripts **4a** and **4b**.
+7. Mapping of the RNA sequences to the bins and retrieval of resulting statistics. See scripts **5a** and **5b**. 
+8. Detection of differential expression. See script **5c**.
+9. Profiling of microbial community in the samples. See script **6a**.<br><br>
+
+The results are presented in [4 Results](https://github.com/lzh247/1MB462-PIII/wiki/4-Results), and the evaluation in [5 Biological Interpretation and Concluding Remarks](https://github.com/lzh247/1MB462-PIII/wiki/5-Biological-Interpretation-and-Concluding-Remarks). 
 
 ***
 
