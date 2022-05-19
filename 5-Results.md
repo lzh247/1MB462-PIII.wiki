@@ -24,7 +24,7 @@ Please see the description above.<br><br>
 
 ***
 
-### Quality control with _FastQC _and _MultiQC_<br>
+### Quality control with _FastQC_ and _MultiQC_<br>
 Quality control of short reads from high throughput sequencing pipelines, here on all sequences: trimmed DNA and both untrimmed and trimmed RNA. Outputs .html for evaluation of the sequences, and these have been collected to one collective html of all sequence controls. For more information: [FastQC Manual](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC Manual](https://github.com/ewels/MultiQC).<br><br>
 
 To think about: <br>
@@ -90,7 +90,7 @@ BWA allows for mapping of low-divergent sequences against a reference genome, as
 
 ***
 
-### Binning of DNA with MetaBat (with and without depth)<br>
+### Binning of DNA with _MetaBat_ (with and without depth)<br>
 For metagenome binning, which automatically identifies genome bins, by integration of empirical probabilistic distances of genome abundances and tetranucleotide frequency. For more information: [MetaBat Manual](https://bitbucket.org/berkeleylab/metabat/wiki/Home). Binning was performed on the assemblies with and without depth file. The number of bins without the depth parameter included were 12 and 21 for D1 and D3 respectively, and 17 and 30 for D1 and D3 when depth was included. <br><br>
 
 To think about:
@@ -138,7 +138,7 @@ Wrong references may compromise further studies as there may be sequences in the
 
 ***
 
-### Structural annotation with _Prokka _and functional annotation with _Eggnoggmapper_<br>
+### Structural annotation with _Prokka_ and functional annotation with _Eggnoggmapper_<br>
 Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Prokka ](https://github.com/tseemann/prokka) and [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper). <br><br>
 To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
@@ -158,7 +158,7 @@ This analysis is focused only one software and therefore cannot directly do a co
 
 ***
 
-### Map RNA reads to DNA contigs with _BWA _and _samtools_<br>
+### Map RNA reads to DNA contigs with _BWA_ and _samtools_<br>
 As already mentioned: BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files.<br><br>
 
 To think about (BWA):
