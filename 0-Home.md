@@ -22,7 +22,8 @@ Metagenomic data from two samples (D1 and D3) collected from the Gulf of Mexico 
 6. Annotation of the sequence, both structural and functional. See scripts **4a** and **4b**.
 7. Mapping of the RNA sequences to the bins and retrieval of resulting statistics. See scripts **5a** and **5b**. 
 8. Detection of differential expression. See script **5c**.
-9. Profiling of microbial community in the samples. See script **6a**.<br><br>
+9. Plotting of the counts distribution. See Python script **5d**
+10. Profiling of microbial community in the samples. See script **6a**.<br><br>
 
 The results are presented in [4 Results](https://github.com/lzh247/1MB462-PIII/wiki/4-Results), and the evaluation in [5 Biological Interpretation and Concluding Remarks](https://github.com/lzh247/1MB462-PIII/wiki/5-Biological-Interpretation-and-Concluding-Remarks). 
 
