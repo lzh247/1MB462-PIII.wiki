@@ -85,8 +85,8 @@ The MetaQuast tool creates a reference list of bacteria and archaea, and eukaryo
 
 ***
 
-### Map reads to contigs with BWA and samtools, and find depth<br>
-BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. This can be applied to find the depth of the assemblies, which will further be applied to the binning analyses. Answers to the bwa question from the manual are found  further down this page, under ... <br> <br>
+### Map reads to contigs with BWA, and find depth<br>
+BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. This can be applied to find the depth of the assemblies, which will further be applied to the binning analyses. Answers to the bwa question from the manual are found  further down this page, under _Map RNA reads to DNA contigs with BWA and samtools_. <br> <br>
 
 ***
 
@@ -138,8 +138,8 @@ Wrong references may compromise further studies as there may be sequences in the
 
 ***
 
-### Structural annotation with Prokka and functional annotation with Eggnoggmapper**<br>
-Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Prokka ](https://github.com/tseemann/prokka) and [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper) <br><br>
+### Structural annotation with Prokka and functional annotation with Eggnoggmapper<br>
+Prokka is a tool that combines both structural and functional annotation by predicting and identifying genetic elements encoded in the prokaryote and archaea genomes. Eggnoggmapper is a tool for functional annotation of already predicted sequences, and the tool works both for genes and proteins. For more information: [Prokka ](https://github.com/tseemann/prokka) and [Egnoggmapper Manual](https://github.com/eggnogdb/eggnog-mapper). <br><br>
 To think about:
 1. _What types of features are detected by the software? Which ones are more reliable a priori?_<br>
 The features detected by Prokka and presented in the output tables are number of contigs, bases, CDS, rRNA, tRNA, rmRNA in addition to hypothetical proteins. The most reliable result are the RNA results, as these are conserved structures among organisms, and therefore it is easier to train algorithms like HMM to recognize them. Eggnoggmapper results includes among other features the E-value of hits, in addition to hypothetical proteins. 
@@ -149,28 +149,36 @@ See the table below for the features detected in the contigs, here showing a rep
 3. _Why is it more difficult to do the functional annotation in eukaryotic genomes?_<br>
 Eukaryotes have genomes that are more complex than prokaryotes. Prokaryotic genomes have a high gene density, whereas this is not true for eukaryotes. Eukaryotes have a high composition of repetitive regions, in addition to intron interspaced between exons. This allows for alternative splicing and the possibility of several proteins from the same genomic region. Further, not all exons have a start codon, thus the prediction algorithm needs to be more refined to recognise a gene. Finally, eukaryotic genomes include additional features that could confuse an algorithm, including enhancers and promoter regions. 
 4. _How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?_<br>
-Please see the table above. The term "hypothetical protein" is given if Prokka does not have a functional annotation of a predicted protein sequence in its database. One way to handle this problem would be to use another software with another database, where the sequence hopefully is recognised and annotated. The number of hypothetical proteins detected in Eggnoggmapper: <br>
-_The number of hypothetical proteins detected by Eggnoggmapper for the first 10 bins of the D1 sample: 1, 0, 2, 1, 0, 0, 2, 0, 1, 2. _<br>
+Please see the table above. The term "hypothetical protein" is given if Prokka does not have a functional annotation of a predicted protein sequence in its database. One way to handle this problem would be to use a second software with another database, where the sequence hopefully is recognised and annotated. The number of hypothetical proteins detected in Eggnoggmapper: <br>
+_The number of hypothetical proteins detected by Eggnoggmapper for the first 10 bins of the D1 sample: 1, 0, 2, 1, 0, 0, 2, 0, 1, 2._ <br>
 5. _How can you evaluate the quality of the obtained functional annotation?_<br>
-The quality could be evaluated by comparing the results to the results of the original paper, or to the reference genomes. However, as there are no reference genomes for this metagenome study, this is not applicable. However, it would be possible to compare the result to another annotation software with another database, and see if the results correspond. 
+The quality could be evaluated by comparing the results to the results of the original paper, or to the reference genomes. However, as there are no reference genomes for this metagenome study, this is not applicable. Instead, it would be possible to compare the result to another annotation software with another database, and see if the results correspond. 
 6. _How comparable are the results obtained from two different structural annotation softwares?_<br>
 This analysis is focused only one software and therefore cannot directly do a comparison, but in general the results from two different softwares could theoretically be different if the databases and algorithms differ. The comparison that is possible is between the number of hypothetical proteins detected by Prokka and Eggnoggmapper, where there is a great variation. Where Prokka detects multitudes of hypothetical proteins, Eggnoggmapper detects only a few, if any. This can be explained by the softwares using different databases. Please see the question on hypothtical proteins for the difference in numbers. <br><br> 
 
 ***
 
-### Map RNA reads to DNA contigs with BWA<br>
-Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files.
-To think about (bwa):
+### Map RNA reads to DNA contigs with BWA and samtools<br>
+As already mentioned: BWA allows for mapping of low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. Samtools is applied for post-mapping analyses, and includes manipulation of alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format. However, as files in the SAM format are heavy, the process will include binary SAM files: BAM files.<br><br>
+
+To think about (BWA):
 1. _What percentage of your reads map back to your contigs? Why do you think that is?_<br>
+The percentages can be found in the table below, which includes data from the first 10 bins of the D1 sample. As seen, the percentages are low, which is expected for metagenomic analyses. One reason for this could be the presence of RNA from other oganisms than what determines the bins. Further, this analysis includes only a part of the original data.
+![image](https://user-images.githubusercontent.com/92080423/169269926-483d11a6-b111-45cb-ae4d-840b77be0d2b.png)
 
 2. _What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_<br>
 In eukaryotes the genetic regions of the genome includes not only exons but also introns. This means that a predicted genetic sequence may not translate to one continous amino acid sequence, as the exons are intersperced with introns. This may lead to mRNA reads not mapping properly back to the genes in the chromosome. On the other hand, prokaryotes do not have introns and therefore this problem will not arise. 
 3. _What percentage of reads map to genes?_<br>
+The percentages are presented in the table below, showing the first 10 bins of the D1 sample.
+![image](https://user-images.githubusercontent.com/92080423/169274020-6019c48e-b22d-42d4-8790-6287522618ba.png)
+
 4. _How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?_<br>
+Most reads, as indicated by the low percentages in the above table, do not map to genes. This is expected for metagenome data. This can be explained by the procedure: Here reads from transcriptomic data are being mapped to one bin at a time, meaning data from all organisms present are tried to be mapped back to one bin of only one "organism". Further, the bins are not complete. <br>
+
 5. _What do you interpret from your read coverage differences across the genome?_<br>
 Read coverage differences across the genome may be a result of different factors, for example different expression levels across the genome or the number of bins. 
 6. _Do you see big differences between replicates?_<br>
-There is only one replicate per sample in this analysis. <br>
+There is only one replicate per sample in this analysis. <br><br>
 
 ### Read RNA coverage with samtools<br>
 To think about (samtools):
@@ -206,7 +214,7 @@ An analysis on differential expression requires samples from different condition
 ### Microbial profiling with Metaphlan<br>
 This analysis will give the relative abundances of viruses, bacteria and archea based on clade-specific marker genes identified from refrence genomes. This allows for unambigous taxonomic assignments and estimation of the relative abundance of organisms. For more information: [MetaPhlan Manual](https://github.com/biobakery/MetaPhlAn). <br>
 
-This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. See the below table for a summary, including examples of species detected by the Metaphlan tool. 
+This analysis resulted in a relative abundance of viruses: 54.11%, bacteria: 34.63%, and archaea: 11.26% in this sample from the dead zone. The viruses were all unclassified, the bacteria were further classified into 25.05% cyanobacteria and 9.58% proteobacteria, and the archaea were classified into 6.36% Candidatus_Heimdallarchaeota and 4.90% Thaumarchaeota. See the below table for a summary, including examples of species detected by the Metaphlan tool, with percentages given after each name. 
 ![image](https://user-images.githubusercontent.com/92080423/168995023-1abea295-1165-433a-b40e-9c66a0144fbd.png)
 
 
