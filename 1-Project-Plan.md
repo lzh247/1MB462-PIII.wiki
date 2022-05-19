@@ -31,7 +31,7 @@ Binning with **Metabat** (_30 minutes, 2 cores_). Needed 20 minutes <br>
 Bin evaluation with **CheckM** (_2 hours, 2 cores_). Needed 15 minutes <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fa_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.faa_ and _.gff_ <br>
-Mapping RNA to bins (and read coverage?) with **BWA, samtools** and **MetaBat** (_6 hours, 2 cores_). Needed 5 hours <br>
+Mapping RNA to bins and read coverage with **BWA, samtools** and **MetaBat** (_6 hours, 2 cores_). Needed 5 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fasta_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.bam_<br>
 
@@ -50,11 +50,12 @@ RNA read coverage with **samtools** (_10 hours, 4 cores_). Needed 30 minutes <br
 Differential expression with **htseq** (_10 hours, 2 cores_). Needed 5 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.gff_ and _.bam_<br>
 &ensp;&ensp;&ensp;&ensp;Output: _.counts_<br>
-Microbial profiling with **MetaPhlAn** (_24 hours, 2 cores_). Needed <br>
+Microbial profiling with **MetaPhlAn** (_24 hours, 2 cores_). Needed 2 hours <br>
 &ensp;&ensp;&ensp;&ensp;Input: _.fastq.gz_ <br>
 &ensp;&ensp;&ensp;&ensp;Output: _.txt_<br>
 
 ### WEEK 6<br>
+Fix everything that is not working last minute? <br>
 Final evaluation.<br>
 Answer questions. <br>
 Prepare presentation. <br>
